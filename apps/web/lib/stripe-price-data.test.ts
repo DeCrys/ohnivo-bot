@@ -5,7 +5,7 @@ describe("stripePriceDetails", () => {
   it("uses the configured CZK amount in Stripe's minor units", () => {
     expect(stripePriceDetails("starter", "month")).toEqual({
       lookupKey: "ohnivo_starter_month_14900_czk",
-      productName: "Ohnivo Starter - monthly",
+      productName: "Gathos Starter - monthly",
       unitAmount: 14900,
     });
     expect(stripePriceDetails("premium", "year").unitAmount).toBe(349000);

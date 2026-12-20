@@ -73,11 +73,11 @@ export async function GET(request: Request) {
 
     if (!existing) {
       const locale = resolveLocale(cookies().get(LOCALE_COOKIE)?.value);
-      const title = locale === "en" ? "Welcome to Ohnivo" : "Vítej v Ohnivu";
+      const title = locale === "en" ? "Welcome to Gathos" : "Vítej v Gathosu";
       const body =
         locale === "en"
-          ? "Connect the bot to a server and let Sparky build your first structure."
-          : "Připoj bota k serveru a nech Jiskříka postavit první strukturu.";
+          ? "Connect the bot to a server and let Gathos build your first structure."
+          : "Připoj bota k serveru a nech Gathos postavit první strukturu.";
       await service.from("notifications").insert({
         user_id: (user as UserRow).id,
         type: "welcome",

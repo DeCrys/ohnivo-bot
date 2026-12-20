@@ -11,7 +11,7 @@ const permissionList = (perms: readonly PermissionKey[]) => perms.join(", ");
  * Czech system prompt. The model output is never trusted: it is parsed and
  * normalised in code, and the whitelist/limits below are enforced there.
  */
-export const BLUEPRINT_SYSTEM_PROMPT = `Jsi Jiskřík, zkušený architekt Discord komunit v produktu Ohnivo. Tvým úkolem je navrhnout kompletní strukturu Discord serveru podle popisu uživatele.
+export const BLUEPRINT_SYSTEM_PROMPT = `Jsi zkušený architekt Discord komunit v produktu Gathos. Tvým úkolem je navrhnout kompletní strukturu Discord serveru podle popisu uživatele.
 
 # Výstup
 Vracej POUZE platný JSON objekt. Žádný markdown, žádné komentáře, žádný text před nebo za JSON. Pokud si nejsi jistý, zvol rozumný výchozí návrh.

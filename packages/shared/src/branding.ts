@@ -1,11 +1,10 @@
 export const BRAND = {
-  name: "Ohnivo",
-  mascotName: "Jiskřík",
-  domain: "ohnivo.app",
-  supportEmail: "ahoj@ohnivo.app",
+  name: "Gathos",
+  domain: "gathos.app",
+  supportEmail: "ahoj@gathos.app",
   tagline: {
-    cs: "Popiš komunitu. Ohnivo z ní postaví server.",
-    en: "Describe your community. Ohnivo builds the server.",
+    cs: "Popiš komunitu. Gathos z ní postaví server.",
+    en: "Describe your community. Gathos builds the server.",
   },
   description: {
     cs: "AI stavitel Discord komunit. Napiš běžnou řečí, co řešíš, a za minutu máš kategorie, kanály, role i první uvítání.",

@@ -1,7 +1,7 @@
-# Ohnivo
+# Gathos
 
-AI stavitel Discord komunit. Uživatel popíše komunitu běžnou řečí a Ohnivo vygeneruje kompletní Discord server — kategorie, kanály, role, oprávnění, uvítání a volitelné grafiky.  
-Brand: **Ohnivo**, maskot **Jiskřík**, doména `ohnivo.app`, podpora `ahoj@ohnivo.app`.
+AI stavitel Discord komunit. Uživatel popíše komunitu běžnou řečí a Gathos vygeneruje kompletní Discord server — kategorie, kanály, role, oprávnění, uvítání a volitelné grafiky.
+Brand: **Gathos**, doména `gathos.app`, podpora `ahoj@gathos.app`.
 
 > **AI agenti:** před každou prací si přečtěte `AGENTS.md` a povinný projektový
 > kontext v `CHANGELOG.md`. Po významné dokončené změně changelog aktualizujte.
@@ -37,7 +37,7 @@ Monorepo:
 2. `npm install`
 3. Zkopíruj `.env.example` → `.env` a vyplň:
 
-- `NEXT_PUBLIC_APP_URL` – https://ohnivo.app v produkci
+- `NEXT_PUBLIC_APP_URL` – https://gathos.vercel.app v produkci (cílová vlastní doména https://gathos.app)
 - Supabase URL, anon key, service role key, `SUPABASE_JWT_SECRET`
 - Discord `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`
 - `SESSION_SECRET` 32+ znaků pro šifrování tokenů
@@ -59,7 +59,7 @@ psql $DATABASE_URL -f supabase/migrations/0005_apply_replace_mode.sql
 
 5. Discord aplikace
 - Scope OAuth2: `identify`, `guilds`
-- Redirect URI: `https://ohnivo.app/api/auth/callback`
+- Redirect URI: `https://gathos.app/api/auth/callback`
 - Bot scopes: `bot` + `applications.commands`; instalační odkaz žádá `Administrator` a konkrétní oprávnění pro stavbu. `Administrator` dává botovi úplnou kontrolu nad serverem; AI ho nepřiděluje vytvářeným rolím.
 
 6. Stripe

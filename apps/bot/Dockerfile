@@ -1,4 +1,4 @@
-# Ohnivo bot - standalone discord.js worker.
+# Gathos bot - standalone discord.js worker.
 # Runs TypeScript directly through tsx so the shared workspace package needs
 # no separate build step.
 

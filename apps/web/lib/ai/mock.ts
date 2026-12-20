@@ -370,7 +370,7 @@ function buildForType(prompt: string): BlueprintDraft {
 }
 
 function asResult(draft: BlueprintDraft): AiTextResult {
-  return { text: JSON.stringify(draft), model: "mock:jiskrik-v1", inputTokens: 0, outputTokens: 0 };
+  return { text: JSON.stringify(draft), model: "mock:gathos-v1", inputTokens: 0, outputTokens: 0 };
 }
 
 function refineDraft(blueprint: ServerBlueprint, instruction: string): ServerBlueprint {
@@ -441,7 +441,7 @@ function refineDraft(blueprint: ServerBlueprint, instruction: string): ServerBlu
 
 export function createMockProvider(): AiProvider {
   return {
-    name: "mock:jiskrik-v1",
+    name: "mock:gathos-v1",
     async generate(input: GenerateInput): Promise<AiTextResult> {
       return asResult(buildForType(input.prompt));
     },

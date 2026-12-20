@@ -1,9 +1,9 @@
-# Ohnivo — Design System
+# Gathos — Design System
 
 Reference for every UI change in this repo. Read it before designing or editing
 any screen, and keep new work inside these tokens instead of inventing new ones.
 
-- **Brand:** Ohnivo ("fire" in Czech). Mascot: Jiskřík. Domain: `ohnivo.app`.
+- **Brand:** Gathos. Domain: `gathos.app`.
 - **Stack:** Next.js App Router + React + Tailwind CSS v3 (`apps/web/tailwind.config.ts`),
   TypeScript, `next-intl` for i18n (Czech default, English secondary).
 - **Product:** Discord bot + web dashboard for generating and applying Discord

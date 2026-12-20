@@ -16,7 +16,6 @@ import {
 import type { ApplyJobStatus, ApplyProgressEntry } from "@ohnivo/shared";
 import { progressCounts } from "@ohnivo/shared";
 import { Badge } from "@/components/ui/primitives";
-import { Mascot } from "@/components/brand/mascot";
 import { RoleHierarchyGuide } from "@/components/ai/role-hierarchy-guide";
 import { Button, buttonClasses } from "@/components/ui/button";
 import {
@@ -299,7 +298,7 @@ export function ApplyProgress({ job: initialJob, guildId, realtime }: ApplyProgr
         <div className="surface p-5">
           {job.status === "completed" ? (
             <div className="flex flex-col items-center text-center">
-              <Mascot className="h-24 w-24" withSparkles={false} />
+              <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-400" />
               <h2 className="mt-2 text-[18px] font-medium text-white">{t("completedTitle")}</h2>
               <p className="mt-1 max-w-md text-sm text-chalk-400">{t("completedBody")}</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">

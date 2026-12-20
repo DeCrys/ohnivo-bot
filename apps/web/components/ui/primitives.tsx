@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { Mascot } from "@/components/brand/mascot";
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cn("surface p-6 sm:p-8", className)}>{children}</div>;
@@ -122,7 +121,6 @@ export function EmptyState({
 }) {
   return (
     <div className="panel flex flex-col items-center gap-5 px-8 py-16 text-center">
-      <Mascot className="h-28 w-28 opacity-90" withSparkles={false} />
       <div>
         <h3 className="display text-[19px] leading-tight text-chalk">{title}</h3>
         <p className="mx-auto mt-3 max-w-md text-[15px] leading-[1.55] text-chalk-400">{body}</p>

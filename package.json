@@ -2,7 +2,7 @@
   "name": "ohnivo",
   "version": "0.1.0",
   "private": true,
-  "description": "Ohnivo - AI builder for Discord communities (web app + bot)",
+  "description": "Gathos - AI builder for Discord communities (web app + bot)",
   "workspaces": [
     "apps/*",
     "packages/*"

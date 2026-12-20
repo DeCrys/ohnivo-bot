@@ -31,7 +31,7 @@ export function Logo({
       </span>
       {showWordmark ? (
         <span className="text-[19px] font-medium tracking-tight text-chalk">
-          ohnivo
+          gathos
           <span className="text-spark-300">.</span>
         </span>
       ) : null}

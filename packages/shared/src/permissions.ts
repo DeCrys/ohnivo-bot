@@ -1,5 +1,5 @@
 /**
- * Discord permission catalogue and the whitelist enforced by Ohnivo.
+ * Discord permission catalogue and the whitelist enforced by Gathos.
  *
  * The AI is never trusted with permissions outside the whitelist. Anything
  * outside it is silently removed from the blueprint and reported to the user

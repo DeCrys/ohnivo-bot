@@ -80,7 +80,7 @@ export async function SiteFooter() {
       <Section>
         <div className="overflow-hidden" aria-hidden="true">
           <p className="ghost-word select-none whitespace-nowrap text-center text-[clamp(5rem,22vw,19rem)] leading-[0.86] tracking-display">
-            ohnivo.
+            gathos.
           </p>
         </div>
       </Section>

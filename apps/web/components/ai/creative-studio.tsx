@@ -229,7 +229,7 @@ export function CreativeStudio({ guildId, initialBalance }: CreativeStudioProps)
               ) : null}
               <a
                 href={generated.image}
-                download={`ohnivo-server-${assetType}.jpg`}
+                download={`gathos-server-${assetType}.jpg`}
                 className={buttonClasses("secondary", "md")}
               >
                 <Download className="h-4 w-4" aria-hidden="true" />

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { Mascot } from "@/components/brand/mascot";
 import { Logo } from "@/components/brand/logo";
 import { getSession } from "@/lib/auth/session";
 
@@ -77,12 +76,9 @@ export default async function LoginPage({
             </Link>
           </div>
 
-          <aside className="flex flex-col border-t border-white/5 bg-void-900 lg:border-l lg:border-t-0">
-            <div className="relative grid flex-1 place-items-center overflow-hidden py-12">
-              <div className="absolute inset-0 bg-spark-radial" aria-hidden="true" />
-              <Mascot className="relative h-36 w-36" withSparkles={false} />
-            </div>
-            <ul className="space-y-2 px-5 pb-12 sm:px-8">
+          <aside className="relative flex flex-col justify-center overflow-hidden border-t border-white/5 bg-void-900 lg:border-l lg:border-t-0">
+            <div className="absolute inset-0 bg-spark-radial" aria-hidden="true" />
+            <ul className="relative space-y-2 px-5 py-12 sm:px-8">
               {(["bullet1", "bullet2", "bullet3"] as const).map((key, index) => (
                 <li
                   key={key}

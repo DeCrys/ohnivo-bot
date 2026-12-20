@@ -3,9 +3,11 @@
 Pravidla pro každého agenta, který pracuje v tomhle repozitáři (Claude Code,
 OpenCode, Codex, Cursor…). Platí pro všechny modely a všechny session.
 
-Produkt: **Ohnivo** – AI builder pro Discord komunity. Web dashboard (`apps/web`,
-Next.js App Router + Tailwind + next-intl) + Discord bot (`apps/bot`, discord.js).
-Monorepo npm workspaces: `apps/web`, `apps/bot`, `packages/shared`.
+Produkt: **Gathos** (dříve Ohnivo; interní názvy balíčků, repo, env proměnných
+a Stripe lookup keys zůstávají `ohnivo`) – AI builder pro Discord komunity. Web
+dashboard (`apps/web`, Next.js App Router + Tailwind + next-intl) + Discord bot
+(`apps/bot`, discord.js). Monorepo npm workspaces: `apps/web`, `apps/bot`,
+`packages/shared`.
 
 ---
 

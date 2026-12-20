@@ -37,7 +37,7 @@ import {
 } from "./queue.js";
 import { withDiscordRetry } from "./retry.js";
 
-const REASON = "Ohnivo apply";
+const REASON = "Gathos apply";
 const ALLOWED = new Set<string>(ALLOWED_PERMISSIONS);
 const STAFF_ONLY = new Set<string>(STAFF_EXTRA_PERMISSIONS);
 
@@ -550,8 +550,8 @@ async function collectReplacementTargets(context: ApplyContext): Promise<Replace
 
 function replacementBlockerMessage(locale: "cs" | "en", blockers: string[]): string {
   return locale === "en"
-    ? `Replacement stopped before deleting anything: ${blockers.join("; ")}. In Discord open Server Settings → Roles and drag the Ohnivo role above the listed roles, then retry. Administrator does not bypass role hierarchy.`
-    : `Nahrazení bylo zastaveno před smazáním: ${blockers.join("; ")}. V Discordu otevři Nastavení serveru → Role a přetáhni roli Ohnivo nad uvedené role, potom akci spusť znovu. Administrator hierarchii rolí neobejde.`;
+    ? `Replacement stopped before deleting anything: ${blockers.join("; ")}. In Discord open Server Settings → Roles and drag the Gathos role above the listed roles, then retry. Administrator does not bypass role hierarchy.`
+    : `Nahrazení bylo zastaveno před smazáním: ${blockers.join("; ")}. V Discordu otevři Nastavení serveru → Role a přetáhni roli Gathos nad uvedené role, potom akci spusť znovu. Administrator hierarchii rolí neobejde.`;
 }
 
 async function executeCleanup(context: ApplyContext): Promise<StepOutcome> {

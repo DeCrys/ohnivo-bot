@@ -375,7 +375,7 @@ export function ReadyGraphics({
                   <div className="flex flex-wrap items-center gap-2">
                     <a
                       href={image.dataUrl}
-                      download={`ohnivo-server-${assetType}.${extensionFor(image.mimeType)}`}
+                      download={`gathos-server-${assetType}.${extensionFor(image.mimeType)}`}
                       className={buttonClasses("secondary", "sm")}
                     >
                       <Download className="h-4 w-4" aria-hidden="true" />

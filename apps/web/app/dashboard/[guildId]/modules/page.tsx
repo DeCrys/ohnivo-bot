@@ -2,7 +2,6 @@ import { getTranslations } from "next-intl/server";
 import { Blocks } from "lucide-react";
 import { requireUser } from "@/lib/auth/session";
 import { assertGuildAccess } from "@/lib/guild-access";
-import { Mascot } from "@/components/brand/mascot";
 import { Badge } from "@/components/ui/primitives";
 
 export const dynamic = "force-dynamic";
@@ -15,11 +14,10 @@ export default async function ModulesPage({ params }: { params: { guildId: strin
 
   return (
     <div className="panel flex flex-col items-center px-6 py-14 text-center">
-      <Mascot className="h-32 w-32" />
-      <div className="mt-2 flex items-center gap-2">
-        <Blocks className="h-4 w-4 text-spark-300" aria-hidden="true" />
-        <h2 className="display text-xl leading-tight text-chalk">{t("modulesSoon")}</h2>
-      </div>
+      <span className="grid h-12 w-12 place-items-center rounded-inner bg-spark-500/10">
+        <Blocks className="h-5 w-5 text-spark-300" aria-hidden="true" />
+      </span>
+      <h2 className="display mt-4 text-xl leading-tight text-chalk">{t("modulesSoon")}</h2>
       <Badge variant="soon" className="mt-4">
         {tc("comingSoon")}
       </Badge>

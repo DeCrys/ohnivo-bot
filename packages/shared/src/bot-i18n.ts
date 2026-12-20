@@ -15,14 +15,14 @@ const templates: Record<BotLocale, (params: WelcomeTemplateParams) => string> = 
     const lines = [
       `Vítej na **${serverName}**! ✨`,
       "",
-      `${mention} právě zapálil nový server s Ohnivem. Tady je první jiskra.`,
+      `${mention} právě rozjel nový server s Gathosem. Tady je startovní struktura.`,
       "Projdi si kanály, představ se a rozjeď to.",
     ];
     if (rules.length > 0) {
       lines.push("", "**Pravidla, ať to tu drží pohromadě:**");
       rules.forEach((rule, index) => lines.push(`${index + 1}. ${rule}`));
     }
-    lines.push("", "_Server vytvořilo Ohnivo. Popiš, co chceš změnit, a Jiskřík to upraví._");
+    lines.push("", "_Tento server postavil Gathos. Popiš, co chceš změnit, a připravíme úpravu._");
     return lines.join("\n");
   },
   en: ({ serverName, ownerDiscordId, rules }) => {
@@ -30,14 +30,14 @@ const templates: Record<BotLocale, (params: WelcomeTemplateParams) => string> = 
     const lines = [
       `Welcome to **${serverName}**! ✨`,
       "",
-      `${mention} just sparked a new server with Ohnivo. Here is the first spark.`,
+      `${mention} just launched a new server with Gathos. Here is your starting structure.`,
       "Take a look around, introduce yourself and get things going.",
     ];
     if (rules.length > 0) {
       lines.push("", "**House rules:**");
       rules.forEach((rule, index) => lines.push(`${index + 1}. ${rule}`));
     }
-    lines.push("", "_This server was built by Ohnivo. Describe what to change and Jiskřík will adjust it._");
+    lines.push("", "_This server was built by Gathos. Describe what to change and we will adjust it._");
     return lines.join("\n");
   },
 };
@@ -63,7 +63,7 @@ export function buildWelcomeMessage(
 export const botMessages = {
   cs: {
     applyStarted: "Stavím tvůj server…",
-    applyCompleted: "Server je hotový. Jiskra zapálena! ✨",
+    applyCompleted: "Server je hotový. ✨",
     applyFailed: "Něco se pokazilo, vrácení změn dokončeno.",
     missingPermissions:
       "Bot nemá dostatečná oprávnění. Dej mu prosím Manage Channels, Manage Roles a Send Messages.",
@@ -71,7 +71,7 @@ export const botMessages = {
   },
   en: {
     applyStarted: "Building your server…",
-    applyCompleted: "Your server is ready. Spark ignited! ✨",
+    applyCompleted: "Your server is ready. ✨",
     applyFailed: "Something went wrong, rollback finished.",
     missingPermissions:
       "The bot is missing permissions. Please grant Manage Channels, Manage Roles and Send Messages.",

@@ -1,5 +1,37 @@
 # Changelog
 
+## Přejmenování značky na Gathos a odstranění maskota – 2026-12-20
+
+### Změněno
+- Produktový název v UI, meta datech, notifikacích, textech bota i dokumentaci je
+  **Gathos**; `BRAND` používá doménu `gathos.app` a podporu `ahoj@gathos.app`.
+  Interní názvy balíčků (`@ohnivo/*`), repozitáře, env proměnných, cookies
+  a Stripe lookup keys zůstávají beze změny.
+- Brandové texty už nepoužívají maskota Jiskříka/Sparkyho; uvítací zprávy,
+  průběh generování i dokončení stavby mluví přímo o Gathosu.
+- Produktové názvy nově zakládaných Stripe cen jsou `Gathos …`; názvy stažených
+  obrázků jsou `gathos-server-*`.
+- Odstraněna komponenta maskota (`apps/web/components/brand/mascot.tsx`) a jeho
+  použití v prázdných stavech, na přihlášení, v průběhu stavby, v modulech a v CTA;
+  místo něj jsou použité běžné stavy a ikony.
+- Vercel projekt přejmenován z `ohnivo-bot` na `gathos`; produkční URL
+  i `NEXT_PUBLIC_APP_URL` v Production míří na `https://gathos.vercel.app`.
+
+### Důležité soubory
+- `packages/shared/src/branding.ts`
+- `packages/shared/src/bot-i18n.ts`
+- `apps/web/messages/cs.json`, `apps/web/messages/en.json`
+- `apps/web/components/brand/logo.tsx`
+- `apps/web/components/brand/mascot.tsx` (smazáno)
+- `apps/web/app/layout.tsx`, `apps/web/app/login/page.tsx`
+- `README.md`, `DESIGN.md`, `AGENTS.md`
+
+### Ověření
+- `npm test` – 32 testů ve sdíleném workspace prošlo.
+- `Set-Location apps\web; npx vitest run` – 63 webových testů prošlo.
+- `npm run typecheck` – všechny workspaces prošly.
+- `npm run build:web` – produkční build prošel.
+
 ## Dashboard, AI nástroje a mediální náhledy – 2026-12-19
 
 ### Změněno
