@@ -34,12 +34,6 @@ export async function SiteHeader() {
 
             <div className="flex items-center gap-2 sm:gap-4">
               <LocaleSwitcher current={locale as "cs" | "en"} compact />
-              <Link
-                href="/login"
-                className="mono-label focus-ring hidden min-h-[44px] items-center rounded-control text-chalk-300 transition-colors hover:text-chalk motion-reduce:transition-none md:inline-flex"
-              >
-                <span className="link-rule py-1">{t("login")}</span>
-              </Link>
               <Link href="/login" className="btn-wire focus-ring whitespace-nowrap">
                 {t("dashboard")}
               </Link>
