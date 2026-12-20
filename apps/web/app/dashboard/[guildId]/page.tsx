@@ -66,7 +66,13 @@ export default async function GuildHomePage({ params }: { params: { guildId: str
       href: `/dashboard/new/${access.guild.id}`,
       enabled: true,
     },
-    { icon: ImageIcon, title: tg("graphics"), body: tg("aiBody"), href: "#", enabled: false },
+    {
+      icon: ImageIcon,
+      title: tg("graphics"),
+      body: tg("aiBody"),
+      href: `/dashboard/${access.guild.id}/ai/creative`,
+      enabled: true,
+    },
   ];
 
   return (

@@ -218,6 +218,37 @@ body {
     transition: border-color 180ms ease-out;
   }
 
+  .surface-accent-pulse {
+    background:
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03), transparent),
+      linear-gradient(
+        135deg,
+        rgb(var(--accent-rgb) / 0.12),
+        rgb(124 58 237 / 0.12)
+      );
+    box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 0.65);
+    animation: surface-accent-pulse 1500ms 300ms ease-out both;
+  }
+
+  @keyframes surface-accent-pulse {
+    0%,
+    100% {
+      opacity: 0;
+    }
+
+    18%,
+    58% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .surface-accent-pulse {
+      animation: none;
+      opacity: 1;
+    }
+  }
+
   .surface:hover {
     border-color: var(--card-border-hover);
   }
@@ -634,4 +665,241 @@ body {
 
 .border-dashed {
   border-style: solid;
+}
+
+/* -------------------------------------------------------------------------
+ * Landing motion layer. One entrance for the hero, an ambient backdrop,
+ * a live pipeline diagram and restrained hover feedback on cards/buttons.
+ * ---------------------------------------------------------------------- */
+:root {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroHalo {
+  0% {
+    opacity: 0.55;
+    transform: translate3d(-2%, 2%, 0) scale(0.96);
+  }
+  100% {
+    opacity: 0.95;
+    transform: translate3d(2%, -2%, 0) scale(1.06);
+  }
+}
+
+@keyframes wireFlow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero-enter {
+  animation: heroEnter 800ms var(--ease-out-strong) both;
+}
+
+.hero-rise {
+  animation: heroRise 900ms var(--ease-out-strong) both;
+}
+
+.hero-halo {
+  animation: heroHalo 9s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.demo-stage {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.demo-node {
+  backface-visibility: hidden;
+}
+
+.wire-flow {
+  fill: none;
+  stroke: rgba(167, 139, 250, 0.85);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 9 91;
+  vector-effect: non-scaling-stroke;
+  animation: wireFlow 3.2s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.7));
+}
+
+.blueprint [data-scroll-reveal][data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: none;
+}
+
+.blueprint [data-scroll-reveal][data-reveal-state="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 900ms var(--ease-out-strong),
+    transform 900ms var(--ease-out-strong);
+}
+
+/* Marketing cards lift a little on hover (never on touch or reduced motion). */
+.blueprint article.surface,
+.blueprint li.surface {
+  transition:
+    transform 200ms var(--ease-out-strong),
+    border-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blueprint article.surface:hover,
+  .blueprint li.surface:hover {
+    transform: translateY(-3px);
+    border-color: var(--card-border-hover);
+    box-shadow:
+      var(--highlight),
+      0 30px 70px -36px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(139, 92, 246, 0.08);
+  }
+}
+
+/* Primary button sheen sweep on hover. */
+.btn-hatch {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-hatch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms var(--ease-out-strong);
+}
+
+.btn-hatch:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-hatch:disabled::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .hero-rise {
+    animation: heroFade 450ms linear both !important;
+  }
+
+  .hero-halo {
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .wire-flow {
+    animation: none;
+    opacity: 0;
+  }
+
+  .demo-stage {
+    transform: none !important;
+  }
+
+  .blueprint article.surface,
+  .blueprint li.surface {
+    transition: none;
+  }
+
+  .blueprint article.surface:hover,
+  .blueprint li.surface:hover {
+    transform: none;
+  }
+
+  .blueprint [data-scroll-reveal][data-reveal-state] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn-hatch::after {
+    display: none;
+  }
+}
+
+.composer-tilt {
+  transform-style: preserve-3d;
+}
+
+.composer-spot {
+  opacity: 0;
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(167, 139, 250, 0.16),
+    transparent 65%
+  );
+  transition: opacity 220ms linear;
+}
+
+form:hover .composer-spot,
+form:focus-within .composer-spot {
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  /* Match the guild content column after its 220px sidebar and 2rem gap. */
+  .dashboard-content-fixed-bar {
+    left: calc(50% + 110px + 1rem);
+    right: auto;
+    width: min(48rem, calc(100vw - 80px - 220px - 2rem));
+    transform: translateX(-50%);
+    padding-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .composer-tilt {
+    transform: none !important;
+  }
+
+  .composer-spot {
+    display: none;
+  }
 }

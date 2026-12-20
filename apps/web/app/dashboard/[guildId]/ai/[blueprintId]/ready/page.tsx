@@ -1,16 +1,15 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft, Coins, Image as ImageIcon, Sparkles } from "lucide-react";
-import {
-  blueprintStats,
-  CREDIT_COSTS,
-} from "@ohnivo/shared";
+import { ArrowLeft, Sparkles } from "lucide-react";
+import { blueprintStats } from "@ohnivo/shared";
 import { requireUser } from "@/lib/auth/session";
+import { getCreditBalance } from "@/lib/credits";
 import { assertGuildAccess } from "@/lib/guild-access";
 import { getServiceClient } from "@/lib/supabase/service";
 import type { ApplyJobRow, BlueprintRow } from "@/lib/types";
 import { ReadyPanel } from "@/components/ai/ready-panel";
+import { ReadyGraphics } from "@/components/ai/ready-graphics";
 import { Badge, Card } from "@/components/ui/primitives";
 
 export const dynamic = "force-dynamic";
@@ -46,6 +45,7 @@ export default async function ReadyPage({
     redirect(`/dashboard/${params.guildId}/apply/${(activeJob as ApplyJobRow).id}`);
   }
 
+  const balance = await getCreditBalance(session.user.id);
   const stats = blueprintStats(blueprint.data);
 
   const summary = [
@@ -57,15 +57,8 @@ export default async function ReadyPage({
     { label: t("welcomeMsg"), value: blueprint.data.welcome.channel ? 1 : 0 },
   ];
 
-  const assets = [
-    { label: t("icon"), cost: CREDIT_COSTS.imageIcon },
-    { label: t("banners"), cost: CREDIT_COSTS.imageBanner },
-    { label: t("emoji"), cost: CREDIT_COSTS.imageEmoji },
-    { label: t("stickers"), cost: CREDIT_COSTS.imageSticker },
-  ];
-
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
+    <div className="mx-auto max-w-3xl space-y-5 pb-32 sm:pb-24">
       <Link
         href={`/dashboard/${params.guildId}/ai/${params.blueprintId}`}
         className="inline-flex items-center gap-1.5 text-xs text-chalk-400 hover:text-chalk"
@@ -111,31 +104,10 @@ export default async function ReadyPage({
         ) : null}
       </Card>
 
-      <Card>
-        <div className="flex items-start gap-3">
-          <ImageIcon className="mt-0.5 h-4 w-4 shrink-0 text-spark-300" />
-          <div className="flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-[16px] font-medium text-white">{t("assets")}</h3>
-              <Badge variant="soon">{t("soon")}</Badge>
-            </div>
-            <p className="mt-1 text-xs leading-relaxed text-chalk-400">{t("assetsBody")}</p>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {assets.map((asset) => (
-                <li
-                  key={asset.label}
-                  className="flex items-center justify-between inner-row px-3 py-2 text-xs"
-                >
-                  <span className="text-chalk-300">{asset.label}</span>
-                  <span className="flex items-center gap-1 text-chalk-500">
-                    <Coins className="h-3 w-3" /> {asset.cost}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Card>
+      <ReadyGraphics
+        guildId={params.guildId}
+        initialBalance={balance}
+      />
 
       <ReadyPanel
         guildId={params.guildId}

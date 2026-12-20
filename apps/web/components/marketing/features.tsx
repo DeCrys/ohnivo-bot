@@ -32,7 +32,7 @@ function FeatureRow({
   children: ReactNode;
 }) {
   return (
-    <div className="pad grid items-center gap-x-16 gap-y-8 border-t border-wire py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-20">
+    <div data-scroll-reveal className="pad grid items-center gap-x-16 gap-y-8 border-t border-wire py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-20">
       <div>
         <p className="tag">{tag}</p>
         <h3 className="display mt-4 text-[26px] leading-tight">{title}</h3>
@@ -268,7 +268,11 @@ export async function Features() {
       </FeatureRow>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <article className="surface p-6 sm:p-8">
+        <article
+          data-scroll-reveal
+          style={{ transitionDelay: "0ms" }}
+          className="surface p-6 sm:p-8"
+        >
           <div className="flex justify-center">
             <StackArt />
           </div>
@@ -278,7 +282,11 @@ export async function Features() {
           <p className="mt-2 text-[15px] leading-relaxed text-chalk-400">{t("applyBody")}</p>
         </article>
 
-        <article className="surface p-6 sm:p-8">
+        <article
+          data-scroll-reveal
+          style={{ transitionDelay: "160ms" }}
+          className="surface p-6 sm:p-8"
+        >
           <div className="flex justify-center">
             <ModulesArt />
           </div>
@@ -288,7 +296,11 @@ export async function Features() {
           <p className="mt-2 text-[15px] leading-relaxed text-chalk-400">{t("modulesBody")}</p>
         </article>
 
-        <article className="surface p-6 sm:p-8">
+        <article
+          data-scroll-reveal
+          style={{ transitionDelay: "320ms" }}
+          className="surface p-6 sm:p-8"
+        >
           <div className="flex justify-center">
             <CreditsArt />
           </div>

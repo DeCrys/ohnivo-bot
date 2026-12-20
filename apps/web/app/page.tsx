@@ -7,10 +7,12 @@ import { CommunityTypes } from "@/components/marketing/community-types";
 import { PricingSection } from "@/components/marketing/pricing-section";
 import { Faq } from "@/components/marketing/faq";
 import { CtaSection } from "@/components/marketing/cta";
+import { ScrollRevealObserver } from "@/components/marketing/scroll-reveal-observer";
 
 export default function LandingPage() {
   return (
     <div className="blueprint">
+      <ScrollRevealObserver />
       <SiteHeader />
       <main>
         <Hero />

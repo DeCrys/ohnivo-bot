@@ -1,5 +1,59 @@
 # Changelog
 
+## Dashboard, AI nástroje a mediální náhledy – 2026-12-19
+
+### Změněno
+- Zpřehledněna navigace dashboardu: oblast serverů je oddělená od nástrojů
+  konkrétního Discord serveru; navigace serveru používá přímé položky Domů,
+  AI nástroje, Moduly a Server. Úvodní přehled serverů je označený jako
+  dashboard, aby se nepletl s výběrem a správou serverů.
+- Sjednocené pojmenování AI nástrojů: generování grafiky serveru je v rozhraní
+  označené „Grafika serveru“ a odpovídá názvům použitým v dalších částech webu.
+- Přepracovaný rozcestník AI nástrojů: větší obrazové karty s popisem a jasným
+  odkazem „Otevřít nástroj“ nahrazují původní strohé textové boxy. Karty pokrývají
+  vytvoření serveru, úpravu návrhu, grafiku serveru, přestavbu serveru a dílnu
+  modulů.
+- Vizuální pozadí marketingové stránky rozšířené přes šířku a výšku úvodní
+  obrazovky. Efekt zůstává součástí obsahu stránky a při scrollování se
+  neposouvá jako pevně přichycená vrstva.
+- Hlavička stránky AI nástrojů je kompaktní: název serveru a stav připojení jsou
+  v navigační kartě serveru v postranním panelu; hlavička obsahu tak zobrazuje
+  pouze „02 Nástroje pro server“, „AI nástroje“ a jejich popis. Tím se karty
+  nástrojů vejdou výše na obrazovku.
+
+### Média a pohyb
+- Přidána uživatelem dodaná videa pro vytvoření serveru, úpravu návrhu,
+  grafiku serveru a přestavbu serveru. Pro omezení pohybu a jako úvodní náhledy
+  jsou připravené statické snímky v `apps/web/public/ai-tools/video/posters/`.
+- Pro karty nástrojů vznikly tematické grafické podklady; staré náhledové
+  obrázky na čtyřech kartách nahradila odpovídající videa a jejich snímky.
+- Videa se přehrávají ztlumeně a ve smyčce, když je jejich karta viditelná;
+  při odscrollování nebo skrytí stránky se přehrávání pozastaví. Nastavení
+  `prefers-reduced-motion` přehrávání vypne a ponechá statický snímek.
+- Video pro dílnu modulů zatím není k dispozici; její karta používá stávající
+  ilustraci. Byly připraveny návrhy promptů pro chybějící video.
+- Kreativní studio umožňuje generovat grafiku serveru (ikonu a banner):
+  Cloudflare Workers AI FLUX.2 Klein je výchozí provider, NVIDIA NIM slouží
+  jako fallback. Výsledek se zobrazí jako náhled ke stažení a na Discord se
+  nenahrává automaticky.
+- V AI tvorbě blueprintů je Gemini Flash-Lite výchozí lokální provider;
+  serverová konfigurace může použít Anthropic nebo NVIDIA.
+
+### Důležité soubory
+- `apps/web/app/dashboard/[guildId]/layout.tsx`
+- `apps/web/app/dashboard/[guildId]/ai/page.tsx`
+- `apps/web/components/dashboard/guild-sidebar.tsx`
+- `apps/web/components/dashboard/guild-page-header.tsx`
+- `apps/web/components/ai/tool-video-preview.tsx`
+- `apps/web/public/ai-tools/video/`
+
+### Ověření
+- `npm test` – 32 testů ve sdíleném workspace prošlo.
+- `Set-Location apps\web; npx vitest run` – 63 webových testů prošlo.
+- `npm run typecheck` – všechny workspaces prošly.
+- V prohlížeči ověřeno automatické přehrávání viditelných videí, jejich
+  pozastavení při omezení pohybu a zobrazení kompaktní hlavičky s kartami.
+
 ## Redesign marketingového webu („blueprint“) – 2026-11-26
 
 ### Změněno

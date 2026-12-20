@@ -179,7 +179,7 @@ export function RoleHierarchyGuide({
       </div>
 
       <ol className="mt-4 space-y-1.5 px-1 text-xs text-[#b5bac1]">
-        {[t("step1"), t("step2"), t("step3")].map((step, index) => (
+        {[t("step1"), t("step2"), t("step3"), t("step4")].map((step, index) => (
           <li key={step} className="flex gap-2">
             <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#5865f2]/20 text-[10px] font-semibold text-[#c9cdfb]">
               {index + 1}

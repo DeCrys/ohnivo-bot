@@ -9,6 +9,7 @@ export interface AiTextResult {
 
 export interface GenerateInput {
   prompt: string;
+  serverContext?: string;
   retryError?: string;
 }
 

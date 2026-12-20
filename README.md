@@ -3,6 +3,9 @@
 AI stavitel Discord komunit. Uživatel popíše komunitu běžnou řečí a Ohnivo vygeneruje kompletní Discord server — kategorie, kanály, role, oprávnění, uvítání a volitelné grafiky.  
 Brand: **Ohnivo**, maskot **Jiskřík**, doména `ohnivo.app`, podpora `ahoj@ohnivo.app`.
 
+> **AI agenti:** před každou prací si přečtěte `AGENTS.md` a povinný projektový
+> kontext v `CHANGELOG.md`. Po významné dokončené změně changelog aktualizujte.
+
 > UI, chyby, e-maily a texty bota jsou v češtině (výchozí). Angličtina je dostupná přes `next-intl`; locale se přepíná cookie `ohnivo_locale`. Kód a commit zprávy jsou v angličtině.
 
 ## Stack
@@ -10,9 +13,9 @@ Brand: **Ohnivo**, maskot **Jiskřík**, doména `ohnivo.app`, podpora `ahoj@ohn
 - Next.js 14 App Router + React 18 + TypeScript + Tailwind, Vercel
 - Supabase Postgres s RLS na každé tabulce
 - Discord OAuth2 `identify guilds`, bot discord.js v14, standalone Node.js service v Dockeru, jobs fronta v Supabase
-- Anthropic server-side, validace Zod, retry, rate limit
+- Gemini Flash-Lite (výchozí lokálně) nebo Anthropic/NVIDIA server-side, validace Zod, retry, rate limit
 - Stripe subscriptions + webhook, kreditní systém
-- Image generation připravěno za rozhraním `ImageProvider` (demo bez klíčů)
+- Generování ikon a bannerů přes Cloudflare Workers AI FLUX.2 Klein (výchozí, pokud jsou nastavené přihlašovací údaje); NVIDIA NIM zůstává jako fallback. Výstup se vrací jako náhled ke stažení a na Discord se nenahrává automaticky
 
 Monorepo:
 ```
@@ -57,7 +60,7 @@ psql $DATABASE_URL -f supabase/migrations/0005_apply_replace_mode.sql
 5. Discord aplikace
 - Scope OAuth2: `identify`, `guilds`
 - Redirect URI: `https://ohnivo.app/api/auth/callback`
-- Bot scopes: `bot` + `applications.commands`; oprávnění: `Manage Channels`, `Manage Roles`, `View Channels`, `Send Messages`, `Manage Messages`. Nikdy neuděluj `Administrator`.
+- Bot scopes: `bot` + `applications.commands`; instalační odkaz žádá `Administrator` a konkrétní oprávnění pro stavbu. `Administrator` dává botovi úplnou kontrolu nad serverem; AI ho nepřiděluje vytvářeným rolím.
 
 6. Stripe
 - Produkty: Starter, Premium, Pro – měsíčně/ ročně
@@ -109,7 +112,7 @@ Kredity jsou append-only v `credit_ledger`; atomic `spend_credits` / `grant_cred
 - Secrets pouze server-side
 - Per-route kontrola členství v gildě, RLS, audit log
 - AI rate limit + sanitizace promptu
-- Whitelist oprávnění, nikdy `Administrator`, `Manage Guild`, `Manage Webhooks`; `Ban Members`, `Mention Everyone`, `Manage Messages` jen pro staff role názvy
+- Whitelist oprávnění pro AI generované role, nikdy `Administrator`, `Manage Guild`, `Manage Webhooks`; `Ban Members`, `Mention Everyone`, `Manage Messages` jen pro staff role názvy
 - Zod validace na všech API hranicích
 
 ## Struktura fází

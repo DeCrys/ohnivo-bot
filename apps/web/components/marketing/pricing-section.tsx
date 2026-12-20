@@ -64,7 +64,7 @@ export function PricingSection() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {PLAN_ORDER.map((planId) => {
+        {PLAN_ORDER.map((planId, index) => {
           const plan = PLANS[planId];
           const free = planId === "free";
           const featured = Boolean(plan.recommended);
@@ -73,6 +73,8 @@ export function PricingSection() {
           return (
             <div
               key={planId}
+              data-scroll-reveal
+              style={{ transitionDelay: `${index * 130}ms` }}
               className={cn(
                 "surface flex flex-col p-6 sm:p-8",
                 featured && "border-wire shadow-glow",

@@ -2,10 +2,11 @@ import { z } from "zod";
 
 /**
  * NVIDIA NIM model used when NVIDIA_MODEL is not set. Must be a model the key
- * actually has access to; older names (e.g. meta/llama-3.1-8b-instant) return
- * 404 or are end-of-life.
+ * actually has access to AND that is currently healthy; older names (e.g.
+ * meta/llama-3.1-8b-instant) return 404, and nvidia/nemotron-3.5-bolt-e4b can
+ * return 400 "DEGRADED function cannot be invoked".
  */
-export const DEFAULT_NVIDIA_MODEL = "nvidia/nemotron-3.5-bolt-e4b";
+export const DEFAULT_NVIDIA_MODEL = "qwen/qwen4-35b-a3b";
 
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
@@ -20,9 +21,14 @@ const envSchema = z.object({
   SESSION_SECRET: z.string().min(16).optional(),
   ANTHROPIC_API_KEY: z.string().min(1).optional(),
   ANTHROPIC_MODEL: z.string().min(1).default("claude-sonnet-4-5"),
+  GEMINI_API_KEY: z.string().min(1).optional(),
+  GEMINI_MODEL: z.string().min(1).default("gemini-3.5-flash-lite"),
   NVIDIA_API_KEY: z.string().min(1).optional(),
   NVIDIA_MODEL: z.string().min(1).default(DEFAULT_NVIDIA_MODEL),
-  AI_PROVIDER: z.enum(["auto", "anthropic", "nvidia", "mock"]).default("auto"),
+  IMAGE_PROVIDER: z.enum(["auto", "cloudflare", "nvidia"]).default("auto"),
+  CLOUDFLARE_ACCOUNT_ID: z.string().regex(/^[a-fA-F0-9]{32}$/).optional(),
+  CLOUDFLARE_API_TOKEN: z.string().min(1).optional(),
+  AI_PROVIDER: z.enum(["auto", "anthropic", "gemini", "nvidia", "mock"]).default("auto"),
   ADMIN_DISCORD_IDS: z.string().optional(),
   DEV_ADMIN_ENABLED: z.enum(["true", "false"]).default("false"),
   AI_RATE_LIMIT_PER_HOUR: z.coerce.number().int().positive().default(20),
@@ -65,9 +71,10 @@ export function hasSupabase(): boolean {
 
 export function isAiConfigured(): boolean {
   const hasAnthropic = Boolean(env.ANTHROPIC_API_KEY);
+  const hasGemini = Boolean(env.GEMINI_API_KEY);
   const hasNvidia = Boolean(env.NVIDIA_API_KEY);
   // also allow key read from file in provider
-  return (hasAnthropic || hasNvidia) && env.AI_PROVIDER !== "mock";
+  return (hasAnthropic || hasGemini || hasNvidia) && env.AI_PROVIDER !== "mock";
 }
 
 export function isStripeConfigured(): boolean {

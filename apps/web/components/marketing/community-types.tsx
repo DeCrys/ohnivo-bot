@@ -26,6 +26,8 @@ export async function CommunityTypes() {
           {types.map((label, index) => (
             <li
               key={label}
+              data-scroll-reveal
+              style={{ transitionDelay: `${index * 110}ms` }}
               className="flex min-h-[96px] flex-col justify-between rounded-inner border border-white/5 bg-white/[0.03] p-4 lg:min-h-[132px]"
             >
               <span className="text-[12px] text-chalk-500">

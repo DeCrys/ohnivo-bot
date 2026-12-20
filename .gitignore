@@ -12,3 +12,6 @@ coverage/
 .vercel
 .turbo
 supabase/.temp/
+/Cloudflare-Workers-AI-api-key.txt
+/pollinations-api-key.txt
+/gemini-api-key-txt

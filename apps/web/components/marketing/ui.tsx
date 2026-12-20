@@ -42,7 +42,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={cn("frame scroll-mt-16", className)}>
+    <section id={id} data-scroll-reveal className={cn("frame scroll-mt-16", className)}>
       <div className="rule-nodes">{children}</div>
     </section>
   );
@@ -167,7 +167,12 @@ export function FaqList({
   return (
     <div className="space-y-2">
       {items.map((item, index) => (
-        <details key={item.question} className="group surface">
+        <details
+          key={item.question}
+          data-scroll-reveal
+          style={{ transitionDelay: `${Math.min(index * 120, 600)}ms` }}
+          className="group surface"
+        >
           <summary className="focus-ring index-row pad grid min-h-[64px] cursor-pointer list-none grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-4 py-4 sm:grid-cols-[4rem_minmax(0,1fr)_auto] [&::-webkit-details-marker]:hidden">
             <span className="index-dim text-[12px] text-chalk-500">
               {String(index + 1).padStart(2, "0")}

@@ -9,6 +9,11 @@ export type ApiErrorCode =
   | "apply_rate_limited"
   | "invalid_input"
   | "ai_failed"
+  | "ai_timeout"
+  | "image_generation_failed"
+  | "discord_missing_permissions"
+  | "discord_banner_unavailable"
+  | "discord_apply_failed"
   | "ai_invalid_output"
   | "job_active"
   | "stripe_missing"
@@ -29,6 +34,11 @@ const STATUS: Record<ApiErrorCode, number> = {
   apply_rate_limited: 429,
   invalid_input: 400,
   ai_failed: 502,
+  ai_timeout: 504,
+  image_generation_failed: 502,
+  discord_missing_permissions: 403,
+  discord_banner_unavailable: 422,
+  discord_apply_failed: 502,
   ai_invalid_output: 502,
   job_active: 409,
   stripe_missing: 503,

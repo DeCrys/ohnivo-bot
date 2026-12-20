@@ -9,6 +9,7 @@ import {
 import { env, isAiConfigured } from "../env";
 import { AppError } from "../errors";
 import { createAnthropicProvider } from "./anthropic";
+import { createGeminiProvider } from "./gemini";
 import { createMockProvider } from "./mock";
 import { createNvidiaProvider } from "./nvidia";
 import { extractJson, type AiProvider, type AiTextResult } from "./provider";
@@ -31,12 +32,16 @@ export function getAiProvider(): AiProvider {
     provider = createMockProvider();
   } else if (env.AI_PROVIDER === "anthropic") {
     provider = createAnthropicProvider();
+  } else if (env.AI_PROVIDER === "gemini") {
+    provider = createGeminiProvider();
   } else if (env.AI_PROVIDER === "nvidia") {
     provider = createNvidiaProvider();
   } else {
     // auto
     if (env.NVIDIA_API_KEY) {
       provider = createNvidiaProvider();
+    } else if (env.GEMINI_API_KEY) {
+      provider = createGeminiProvider();
     } else if (isAiConfigured()) {
       provider = createAnthropicProvider();
     } else {
@@ -79,11 +84,14 @@ function toValidated(result: AiTextResult): ValidatedBlueprint {
  * Anything still invalid after that is a hard failure; paid refine/regenerate
  * routes refund their credit charge, while generation itself is plan-quota based.
  */
-export async function generateValidatedBlueprint(prompt: string): Promise<ValidatedBlueprint> {
+export async function generateValidatedBlueprint(
+  prompt: string,
+  serverContext?: string,
+): Promise<ValidatedBlueprint> {
   const ai = getAiProvider();
   let retryError: string | undefined;
   for (let attempt = 0; attempt < 2; attempt += 1) {
-    const result = await ai.generate({ prompt, retryError });
+    const result = await ai.generate({ prompt, serverContext, retryError });
     try {
       return toValidated(result);
     } catch (error) {

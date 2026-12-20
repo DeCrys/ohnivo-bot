@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { requireUser } from "@/lib/auth/session";
@@ -20,19 +19,11 @@ export default async function ServersPage() {
   return (
     <div>
       <PageHeader
-        index="02"
+        index="01"
         label={t("indexLabel")}
-        lead={t("statementLead")}
-        title={t("statement")}
+        title={t("title")}
         subtitle={t("subtitle")}
-        actions={
-          <>
-            <Link href="/dashboard/new" className="btn-hatch focus-ring">
-              {t("newServer")}
-            </Link>
-            <RefreshGuildsButton label={t("refresh")} doneLabel={t("refreshDone")} />
-          </>
-        }
+        actions={<RefreshGuildsButton label={t("refresh")} doneLabel={t("refreshDone")} />}
       />
 
       {guilds.length === 0 ? (
@@ -63,7 +54,6 @@ export default async function ServersPage() {
               key={guild.id}
               guild={guild}
               index={index + 1}
-              inviteUrl={getBotInviteUrl(guild.id)}
             />
           ))}
 

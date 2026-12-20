@@ -13,11 +13,9 @@ import { PresenceRefresh } from "./presence-refresh";
 export async function GuildRow({
   guild,
   index,
-  inviteUrl,
 }: {
   guild: GuildRow;
   index: number;
-  inviteUrl: string | null;
 }) {
   const t = await getTranslations("dashboard");
   const icon = guildIconUrl(guild.id, guild.icon, 128);
@@ -57,21 +55,25 @@ export async function GuildRow({
 
       <div className="col-span-2 flex flex-wrap items-center gap-2 sm:col-span-1 sm:justify-end">
         <Link
+          href={`/dashboard/new/${guild.id}`}
+          className="btn-hatch focus-ring h-9 shrink-0 px-3"
+        >
+          {guild.bot_present ? (
+            <>
+              {t("newServer")} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </>
+          ) : (
+            <>
+              <Download className="h-3.5 w-3.5" aria-hidden="true" /> {t("setup.installBot")}
+            </>
+          )}
+        </Link>
+        <Link
           href={`/dashboard/${guild.id}`}
           className="btn-wire focus-ring h-9 shrink-0 px-3"
         >
-          {t("open")} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          {t("openPanel")} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
-        {!guild.bot_present && inviteUrl ? (
-          <a
-            href={inviteUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-hatch focus-ring h-9 shrink-0 px-3"
-          >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" /> {t("install")}
-          </a>
-        ) : null}
       </div>
     </div>
   );

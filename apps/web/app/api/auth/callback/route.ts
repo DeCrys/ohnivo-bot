@@ -83,7 +83,7 @@ export async function GET(request: Request) {
         type: "welcome",
         title,
         body,
-        href: "/dashboard/new",
+        href: "/dashboard/servers",
       });
     }
 

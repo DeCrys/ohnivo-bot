@@ -19,26 +19,34 @@ export default async function AdminPage() {
     env.AI_PROVIDER === "auto"
       ? env.NVIDIA_API_KEY
         ? "NVIDIA"
-        : env.ANTHROPIC_API_KEY
-          ? "Anthropic"
-          : "Mock"
+        : env.GEMINI_API_KEY
+          ? "Gemini"
+          : env.ANTHROPIC_API_KEY
+            ? "Anthropic"
+            : "Mock"
       : env.AI_PROVIDER === "anthropic"
         ? "Anthropic"
-        : env.AI_PROVIDER === "nvidia"
-          ? "NVIDIA"
-          : "Mock";
+        : env.AI_PROVIDER === "gemini"
+          ? "Gemini"
+          : env.AI_PROVIDER === "nvidia"
+            ? "NVIDIA"
+            : "Mock";
   const configured =
     provider === "Anthropic"
       ? Boolean(env.ANTHROPIC_API_KEY)
-      : provider === "NVIDIA"
-        ? Boolean(env.NVIDIA_API_KEY)
-        : false;
+      : provider === "Gemini"
+        ? Boolean(env.GEMINI_API_KEY)
+        : provider === "NVIDIA"
+          ? Boolean(env.NVIDIA_API_KEY)
+          : false;
   const model =
     provider === "Anthropic"
       ? env.ANTHROPIC_MODEL
-      : provider === "NVIDIA"
-        ? env.NVIDIA_MODEL
-        : "—";
+      : provider === "Gemini"
+        ? env.GEMINI_MODEL
+        : provider === "NVIDIA"
+          ? env.NVIDIA_MODEL
+          : "—";
 
   return (
     <div>

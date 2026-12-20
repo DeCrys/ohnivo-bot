@@ -14,26 +14,35 @@ interface PromptFormProps {
   guildId: string;
   quota: GenerationAccess;
   demo: boolean;
+  mode?: "create" | "restyle";
 }
 
-export function PromptForm({ guildId, quota, demo }: PromptFormProps) {
-  const t = useTranslations("ai.new");
+export function PromptForm({ guildId, quota, demo, mode = "create" }: PromptFormProps) {
+  const createT = useTranslations("ai.new");
+  const restyleT = useTranslations("ai.restyle");
+  const t = mode === "restyle" ? restyleT : createT;
   const te = useTranslations("ai.errors");
   const router = useRouter();
   const [prompt, setPrompt] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [shareServerStructure, setShareServerStructure] = useState(false);
 
   useEffect(() => {
+    if (mode === "restyle") return;
     try {
       const stored = sessionStorage.getItem("ohnivo.prompt");
       if (stored) setPrompt(stored);
     } catch {
       // ignore unavailable storage
     }
-  }, []);
+  }, [mode]);
 
-  const disabled = pending || !quota.allowed || prompt.trim().length < 3;
+  const disabled =
+    pending ||
+    !quota.allowed ||
+    prompt.trim().length < 3 ||
+    (mode === "restyle" && !shareServerStructure);
 
   async function submit() {
     setPending(true);
@@ -42,7 +51,12 @@ export function PromptForm({ guildId, quota, demo }: PromptFormProps) {
       const response = await fetch("/api/ai/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId, prompt }),
+        body: JSON.stringify({
+          guildId,
+          prompt,
+          mode,
+          shareServerStructure: mode === "restyle" && shareServerStructure,
+        }),
       });
       const data = (await response.json()) as {
         blueprintId?: string;
@@ -57,10 +71,12 @@ export function PromptForm({ guildId, quota, demo }: PromptFormProps) {
         }
         return;
       }
-      try {
-        sessionStorage.removeItem("ohnivo.prompt");
-      } catch {
-        // ignore
+      if (mode === "create") {
+        try {
+          sessionStorage.removeItem("ohnivo.prompt");
+        } catch {
+          // ignore
+        }
       }
       router.push(`/dashboard/${guildId}/ai/${data.blueprintId}`);
     } catch {
@@ -118,6 +134,29 @@ export function PromptForm({ guildId, quota, demo }: PromptFormProps) {
           ))}
         </div>
       </div>
+
+      {mode === "restyle" ? (
+        <div className="panel flex items-start gap-3 p-4">
+          <input
+            id="share-server-structure"
+            type="checkbox"
+            checked={shareServerStructure}
+            onChange={(event) => setShareServerStructure(event.target.checked)}
+            className="mt-1 h-4 w-4 shrink-0 accent-spark-500 focus-ring"
+          />
+          <div>
+            <label
+              htmlFor="share-server-structure"
+              className="cursor-pointer text-[14px] font-medium text-chalk"
+            >
+              {t("shareStructureLabel")}
+            </label>
+            <p className="mt-1 text-[13px] leading-relaxed text-chalk-400">
+              {t("shareStructureBody")}
+            </p>
+          </div>
+        </div>
+      ) : null}
 
       {error ? <Alert variant="danger">{error}</Alert> : null}
 

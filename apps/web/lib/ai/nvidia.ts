@@ -1,5 +1,6 @@
 import { env } from "../env";
 import { AppError } from "../errors";
+import { getNvidiaApiKey } from "./nvidia-key";
 import {
   buildGenerateMessage,
   buildRefineMessage,
@@ -7,26 +8,8 @@ import {
 } from "./prompt";
 import type { AiProvider, AiTextResult, GenerateInput, RefineInput } from "./provider";
 
-function getNvidiaKey(): string {
-  const key = env.NVIDIA_API_KEY;
-  if (key) return key;
-
-  if (env.NODE_ENV === "development") {
-    try {
-      const fs = require("fs");
-      const path = "c:\\Users\\hry15\\Desktop\\nvidia api key.txt";
-      const fileKey = fs.readFileSync(path, "utf8").trim();
-      if (fileKey) return fileKey;
-    } catch {
-      // ignore missing local key file
-    }
-  }
-
-  throw new AppError("config_missing", "NVIDIA_API_KEY is not configured");
-}
-
 export function createNvidiaProvider(): AiProvider {
-  const apiKey = getNvidiaKey();
+  const apiKey = getNvidiaApiKey();
   const model = env.NVIDIA_MODEL;
 
   async function complete(userMessage: string, maxTokens: number): Promise<AiTextResult> {
@@ -77,7 +60,8 @@ export function createNvidiaProvider(): AiProvider {
 
   return {
     name: `nvidia:${model}`,
-    generate: (input: GenerateInput) => complete(buildGenerateMessage(input.prompt, input.retryError), 8000),
+    generate: (input: GenerateInput) =>
+      complete(buildGenerateMessage(input.prompt, input.retryError, input.serverContext), 8000),
     refine: (input: RefineInput) =>
       complete(buildRefineMessage(input.blueprint, input.instruction, input.retryError), 8000),
   };

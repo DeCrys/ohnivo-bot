@@ -20,11 +20,15 @@ import { Mascot } from "@/components/brand/mascot";
 import { RoleHierarchyGuide } from "@/components/ai/role-hierarchy-guide";
 import { Button, buttonClasses } from "@/components/ui/button";
 import {
+  hasRolePermissionFailure,
+  isDiscordMissingPermissionsError,
+  isRetryableApplyFailure,
   isStaffPermissionFailure,
   parseOmittedStaffPermissions,
   parseReplacementBlockers,
 } from "@/lib/apply-errors";
 import { cn, formatDateTime } from "@/lib/utils";
+import { Alert } from "@/components/ui/primitives";
 
 interface JobView {
   id: string;
@@ -57,10 +61,14 @@ const STATUS_STYLES: Record<string, string> = {
 export function ApplyProgress({ job: initialJob, guildId, realtime }: ApplyProgressProps) {
   const t = useTranslations("ai.apply");
   const tf = useTranslations("ai.apply.failure");
+  const te = useTranslations("ai.errors");
   const tc = useTranslations("common");
   const router = useRouter();
   const [job, setJob] = useState<JobView>(initialJob);
   const [cancelling, setCancelling] = useState(false);
+  const [retrying, setRetrying] = useState(false);
+  const [retryError, setRetryError] = useState<string | null>(null);
+  const [confirmingRetryReplace, setConfirmingRetryReplace] = useState(false);
 
   const active = job.status === "queued" || job.status === "running";
   const cleanupProgress = job.progress.find((entry) => entry.kind === "cleanup");
@@ -133,6 +141,52 @@ export function ApplyProgress({ job: initialJob, guildId, realtime }: ApplyProgr
     }
   }
 
+  async function retryBuild() {
+    if (retrying) return;
+    setRetrying(true);
+    setRetryError(null);
+    try {
+      const response = await fetch(`/api/jobs/${job.id}/retry`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          confirmReplace: job.mode === "replace" ? true : undefined,
+        }),
+      });
+      const data = (await response.json()) as {
+        jobId?: string;
+        error?: { code: string };
+      };
+      if (!response.ok || !data.jobId) {
+        try {
+          setRetryError(te(data.error?.code ?? "unknown"));
+        } catch {
+          setRetryError(te("unknown"));
+        }
+        return;
+      }
+
+      setJob((current) => ({
+        ...current,
+        status: "queued",
+        progress: current.progress.map(({ key, kind, label }) => ({
+          key,
+          kind,
+          label,
+          status: "pending",
+        })),
+        error: null,
+        finished_at: null,
+      }));
+      setConfirmingRetryReplace(false);
+      router.refresh();
+    } catch {
+      setRetryError(te("unknown"));
+    } finally {
+      setRetrying(false);
+    }
+  }
+
   const statusLabel = useMemo(() => {
     if (job.status === "completed") return t("completedTitle");
     if (job.status === "failed") return t("failedTitle");
@@ -146,6 +200,9 @@ export function ApplyProgress({ job: initialJob, guildId, realtime }: ApplyProgr
   // blockers in the dashboard locale so an English UI never shows Czech text.
   const localizedError = useMemo(() => {
     if (job.error === "guild_missing") return tf("guildMissing");
+    if (isDiscordMissingPermissionsError(job.error)) {
+      return tf("discordMissingPermissions");
+    }
     if (isStaffPermissionFailure(job.error)) {
       const permissions = [
         ...new Set(
@@ -171,7 +228,18 @@ export function ApplyProgress({ job: initialJob, guildId, realtime }: ApplyProgr
       return tf("manageRoles");
     });
     return `${tf("intro", { blockers: parts.join("; ") })} ${tf("outro")}`;
-  }, [job.error, tf]);
+  }, [job.error, job.progress, tf]);
+
+  const rolePermissionFailure = hasRolePermissionFailure(job.progress);
+  const missingManageRoles = parseReplacementBlockers(job.error)?.some(
+    (blocker) => blocker.kind === "manageRoles",
+  );
+  const showRoleGuide =
+    isRoleHierarchyError(job.error) || rolePermissionFailure || missingManageRoles;
+  const canRetry =
+    (job.status === "failed" || job.status === "rolled_back") &&
+    job.cost === 0 &&
+    isRetryableApplyFailure(job.error, job.progress);
 
   const terminal = !active;
 
@@ -273,14 +341,81 @@ export function ApplyProgress({ job: initialJob, guildId, realtime }: ApplyProgr
                   {localizedError ?? job.error}
                 </p>
               ) : null}
-              {isRoleHierarchyError(job.error) ? (
-                <RoleHierarchyGuide guildId={guildId} className="mx-auto mt-4 max-w-xl" />
+              {showRoleGuide ? (
+                <>
+                  {rolePermissionFailure || missingManageRoles ? (
+                    <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-chalk-400">
+                      {t("failure.rolePermissionGuideLead")}
+                    </p>
+                  ) : null}
+                  <RoleHierarchyGuide guildId={guildId} className="mx-auto mt-4 max-w-xl" />
+                </>
               ) : null}
-              <div className="mt-4 flex justify-center gap-2">
-                <Link href={`/dashboard/${guildId}`} className={buttonClasses("secondary", "md")}>
-                  {t("back")}
-                </Link>
-              </div>
+              {canRetry ? (
+                <div className="mx-auto mt-4 max-w-xl space-y-3">
+                  {job.mode === "replace" && confirmingRetryReplace ? (
+                    <div className="space-y-3 rounded-inner border border-red-500/20 bg-red-500/[0.05] p-4 text-left">
+                      <Alert variant="danger" title={t("retryReplaceTitle")}>
+                        {t("retryReplaceBody")}
+                      </Alert>
+                      <div className="flex flex-wrap justify-center gap-2">
+                        <Button
+                          variant="danger"
+                          disabled={retrying}
+                          onClick={() => void retryBuild()}
+                        >
+                          {retrying ? t("retrying") : t("retryReplaceAction")}
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          disabled={retrying}
+                          onClick={() => {
+                            setConfirmingRetryReplace(false);
+                          }}
+                        >
+                          {t("retryCancel")}
+                        </Button>
+                        <Link
+                          href={`/dashboard/${guildId}`}
+                          className={buttonClasses("ghost", "md")}
+                        >
+                          {t("back")}
+                        </Link>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap justify-center gap-2">
+                      <Button
+                        disabled={retrying}
+                        onClick={() => {
+                          setRetryError(null);
+                          if (job.mode === "replace") {
+                            setConfirmingRetryReplace(true);
+                          } else {
+                            void retryBuild();
+                          }
+                        }}
+                      >
+                        {retrying ? t("retrying") : t("retry")}
+                      </Button>
+                      <Link
+                        href={`/dashboard/${guildId}`}
+                        className={buttonClasses("secondary", "md")}
+                      >
+                        {t("back")}
+                      </Link>
+                    </div>
+                  )}
+                  {retryError ? <Alert variant="danger">{retryError}</Alert> : null}
+                </div>
+              ) : null}
+              {!canRetry ? (
+                <div className="mt-4 flex justify-center">
+                  <Link href={`/dashboard/${guildId}`} className={buttonClasses("secondary", "md")}>
+                    {t("back")}
+                  </Link>
+                </div>
+              ) : null}
             </div>
           ) : (
             <div className="text-center">
@@ -312,7 +447,9 @@ export function ApplyProgress({ job: initialJob, guildId, realtime }: ApplyProgr
                   ? tf("staffPermissionsSkipped", {
                       permissions: omittedPermissions.join(", "),
                     })
-                  : entry.error ?? ""
+                  : isDiscordMissingPermissionsError(entry.error)
+                    ? tf("discordMissingPermissions")
+                    : entry.error ?? ""
                 : "";
             return (
               <li

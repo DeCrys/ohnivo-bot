@@ -216,7 +216,8 @@ export const BOT_CORE_PERMISSIONS: readonly PermissionKey[] = [
 ];
 
 /**
- * Permissions requested on the install link.
+ * Permissions requested on the install link. Administrator is included at the
+ * user's request; AI-generated roles are still restricted by the whitelist.
  *
  * Discord only lets a bot hand out permissions it holds itself (unless it has
  * Administrator), so the install link has to cover every permission the AI may
@@ -226,6 +227,7 @@ export const BOT_CORE_PERMISSIONS: readonly PermissionKey[] = [
 export const BOT_INSTALL_PERMISSIONS: readonly PermissionKey[] = [
   ...BOT_CORE_PERMISSIONS,
   ...STAFF_EXTRA_PERMISSIONS,
+  "ADMINISTRATOR",
 ];
 
 export function botInstallPermissionBits(): string {

@@ -43,7 +43,8 @@ export function createAnthropicProvider(): AiProvider {
 
   return {
     name: `anthropic:${model}`,
-    generate: (input: GenerateInput) => complete(buildGenerateMessage(input.prompt, input.retryError), 8000),
+    generate: (input: GenerateInput) =>
+      complete(buildGenerateMessage(input.prompt, input.retryError, input.serverContext), 8000),
     refine: (input: RefineInput) =>
       complete(buildRefineMessage(input.blueprint, input.instruction, input.retryError), 8000),
   };

@@ -4,7 +4,7 @@ import { Logo } from "@/components/brand/logo";
 import { LocaleSwitcher } from "@/components/dashboard/locale-switcher";
 
 const LINKS = [
-  { href: "/#jak-to-funguje", key: "how" },
+  { href: "/#how-it-works", key: "how" },
   { href: "/pricing", key: "pricing" },
   { href: "/#faq", key: "faq" },
 ] as const;
@@ -15,21 +15,6 @@ export async function SiteHeader() {
 
   return (
     <>
-      <div className="frame">
-        <nav aria-label={t("sections")} className="carousel-fade pad flex items-center gap-5 overflow-x-auto lg:hidden">
-          {LINKS.map((link, index) => (
-            <Link
-              key={link.key}
-              href={link.href}
-              className="focus-ring inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-pill border border-wire px-3 text-[13px] text-chalk-2 transition-colors hover:bg-white/[0.04] hover:text-white motion-reduce:transition-none"
-            >
-              <span className="text-chalk-500">{String(index + 1).padStart(2, "0")}</span>
-              {t(link.key)}
-            </Link>
-          ))}
-        </nav>
-      </div>
-
       <header className="sticky top-0 z-40">
         <div className="frame border-b border-wire bg-void/85 backdrop-blur-md">
           <div className="pad flex h-16 items-center justify-between gap-6">
@@ -40,7 +25,7 @@ export async function SiteHeader() {
                 <Link
                   key={link.key}
                   href={link.href}
-                  className="focus-ring inline-flex min-h-[40px] items-center rounded-pill border border-wire px-4 text-[13px] text-chalk-2 transition-colors hover:bg-white/[0.04] hover:text-white motion-reduce:transition-none"
+                  className="focus-ring inline-flex min-h-[40px] items-center rounded-pill px-1 text-[14px] text-chalk-300 transition-colors hover:text-white motion-reduce:transition-none"
                 >
                   <span className="link-rule py-1">{t(link.key)}</span>
                 </Link>
@@ -62,6 +47,23 @@ export async function SiteHeader() {
           </div>
         </div>
       </header>
+
+      <div className="frame">
+        <nav
+          aria-label={t("sections")}
+          className="carousel-fade pad flex items-center gap-2 overflow-x-auto py-3 lg:hidden"
+        >
+          {LINKS.map((link) => (
+            <Link
+              key={link.key}
+              href={link.href}
+              className="focus-ring inline-flex min-h-[40px] shrink-0 items-center rounded-pill border border-wire px-3.5 text-[13px] text-chalk-2 transition-colors hover:bg-white/[0.04] hover:text-white motion-reduce:transition-none"
+            >
+              {t(link.key)}
+            </Link>
+          ))}
+        </nav>
+      </div>
     </>
   );
 }

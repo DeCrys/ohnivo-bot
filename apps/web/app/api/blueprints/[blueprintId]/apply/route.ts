@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
 
 const bodySchema = z.object({
   mode: z.enum(["merge", "append", "replace"]).default("append"),
-  confirmReplace: z.enum(["SMAZAT", "DELETE"]).optional(),
+  confirmReplace: z.literal(true).optional(),
 });
 
 export async function POST(
@@ -31,7 +31,7 @@ export async function POST(
     assertSameOrigin(request);
     const session = await requireApiUser();
     const body = await parseJson(request, (value) => bodySchema.parse(value));
-    if (body.mode === "replace" && !body.confirmReplace) {
+    if (body.mode === "replace" && body.confirmReplace !== true) {
       throw new AppError("invalid_input", "Replacing the existing structure requires confirmation");
     }
 
@@ -103,7 +103,7 @@ export async function POST(
         mode: body.mode,
         cost: 0,
         source: isManualBlueprint(blueprint) ? "manual" : "ai",
-        destructiveConfirmed: body.mode === "replace" && body.confirmReplace !== undefined,
+        destructiveConfirmed: body.mode === "replace" && body.confirmReplace === true,
       },
     });
 

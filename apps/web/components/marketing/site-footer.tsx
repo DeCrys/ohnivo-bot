@@ -29,7 +29,7 @@ export async function SiteFooter() {
             </p>
             <ul>
               <li>
-                <Link href="/#jak-to-funguje" className={LINK}>
+                <Link href="/#how-it-works" className={LINK}>
                   <span className="link-rule py-0.5">{t("docs")}</span>
                 </Link>
               </li>

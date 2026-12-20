@@ -9,9 +9,20 @@ Monorepo npm workspaces: `apps/web`, `apps/bot`, `packages/shared`.
 
 ---
 
+## 0. Kontext práce a changelog
+
+- **Před každým úkolem si přečti `CHANGELOG.md`**, abys znal/a nedávnou práci,
+  rozhodnutí a záměr produktu. Platí pro každého AI agenta a každou session.
+- Po dokončení významné změny přidej stručný záznam do `CHANGELOG.md`; zachovej
+  dosavadní formát a uveď datum, změněné chování a důležité související soubory.
+- Changelog je projektová historie, ne náhrada za kontrolu aktuálního kódu.
+
+---
+
 ## 1. Před každou UI prací
 
-1. Přečti **`DESIGN.md`** – tam jsou tokeny, existující komponenty, motion pravidla
+1. Přečti **`CHANGELOG.md`** (viz výše) a **`DESIGN.md`** – tam jsou tokeny,
+   existující komponenty, motion pravidla
    a i18n pravidla. Není to volitelné.
 2. **Načti 1–3 relevantní UI skill** (viz `UI-SKILLS.md` pro přehled). Skill
    neurčuje design za tebe, ale dává konkrétní pravidla a hodnoty.

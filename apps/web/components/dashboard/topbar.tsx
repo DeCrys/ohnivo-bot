@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { requireUser } from "@/lib/auth/session";
 import { isAdminUser } from "@/lib/auth/admin";
@@ -8,22 +7,13 @@ import { getServiceClient } from "@/lib/supabase/service";
 import type { NotificationRow } from "@/lib/types";
 import { Logo } from "@/components/brand/logo";
 import { LocaleSwitcher } from "@/components/dashboard/locale-switcher";
+import { DashboardSectionNav } from "@/components/dashboard/section-nav";
 import { TopbarClient } from "./topbar-client";
 
 const NAV = [
-  { href: "/dashboard/new", key: "new" },
   { href: "/dashboard/servers", key: "servers" },
   { href: "/dashboard/billing", key: "billing" },
 ] as const;
-
-function CreditBalance({ label }: { label: string }) {
-  return (
-    <>
-      <span className="h-1.5 w-1.5 rounded-pill bg-spark-300" aria-hidden="true" />
-      <span className="tabular-nums text-chalk-500">{label}</span>
-    </>
-  );
-}
 
 export async function Topbar() {
   const session = await requireUser();
@@ -43,26 +33,21 @@ export async function Topbar() {
   const notifications = (notificationsResult.data ?? []) as NotificationRow[];
   const unread = notifications.filter((notification) => !notification.read_at).length;
   const balanceLabel = new Intl.NumberFormat(locale).format(balance);
+  const navLinks = NAV.map((link, index) => ({
+    href: link.href,
+    label: tn(link.key),
+    index: String(index + 1).padStart(2, "0"),
+    balanceLabel: link.key === "billing" ? balanceLabel : undefined,
+  }));
 
   return (
     <>
       <div className="frame">
-        <nav
-          aria-label={tn("sections")}
-          className="carousel-fade pad flex items-center gap-5 overflow-x-auto lg:hidden"
-        >
-          {NAV.map((link, index) => (
-            <Link
-              key={link.key}
-              href={link.href}
-              className="mono-label focus-ring inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-pill border border-wire px-3.5 text-chalk-300 transition-colors hover:bg-white/[0.04] hover:text-chalk motion-reduce:transition-none"
-            >
-              <span className="text-chalk-500">{String(index + 1).padStart(2, "0")}</span>
-              {tn(link.key)}
-              {link.key === "billing" ? <CreditBalance label={balanceLabel} /> : null}
-            </Link>
-          ))}
-        </nav>
+        <DashboardSectionNav
+          links={navLinks}
+          label={tn("sections")}
+          variant="mobile"
+        />
       </div>
 
       <header className="sticky top-0 z-40">
@@ -70,18 +55,11 @@ export async function Topbar() {
           <div className="pad flex h-16 items-center justify-between gap-4">
             <Logo />
 
-            <nav aria-label={tn("sections")} className="hidden items-center gap-8 lg:flex">
-              {NAV.map((link) => (
-                <Link
-                  key={link.key}
-                  href={link.href}
-                  className="mono-label focus-ring inline-flex min-h-[44px] items-center gap-2 rounded-pill border border-wire px-4 text-chalk-300 transition-colors hover:bg-white/[0.04] hover:text-chalk motion-reduce:transition-none"
-                >
-                  {tn(link.key)}
-                  {link.key === "billing" ? <CreditBalance label={balanceLabel} /> : null}
-                </Link>
-              ))}
-            </nav>
+            <DashboardSectionNav
+              links={navLinks}
+              label={tn("sections")}
+              variant="desktop"
+            />
 
             <div className="flex items-center gap-2 sm:gap-3">
               <LocaleSwitcher current={locale as "cs" | "en"} compact />

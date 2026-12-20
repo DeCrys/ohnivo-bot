@@ -1,9 +1,74 @@
 import { describe, expect, it } from "vitest";
 import {
+  hasRolePermissionFailure,
+  isDiscordMissingPermissionsError,
+  isRetryableApplyFailure,
   isStaffPermissionFailure,
   parseOmittedStaffPermissions,
   parseReplacementBlockers,
 } from "./apply-errors";
+
+describe("isDiscordMissingPermissionsError", () => {
+  it("recognizes Discord's English message and permission error code", () => {
+    expect(isDiscordMissingPermissionsError("Missing Permissions")).toBe(true);
+    expect(isDiscordMissingPermissionsError("DiscordAPIError[50013]")).toBe(true);
+  });
+
+  it("leaves unrelated Discord errors untouched", () => {
+    expect(isDiscordMissingPermissionsError("Missing Access")).toBe(false);
+  });
+});
+
+describe("hasRolePermissionFailure", () => {
+  it("recognizes Discord permission failures while creating a role", () => {
+    expect(
+      hasRolePermissionFailure([
+        {
+          key: "role:owner",
+          kind: "role",
+          label: "Owner",
+          status: "failed",
+          error: "DiscordAPIError[50013]: Missing Permissions",
+        },
+      ]),
+    ).toBe(true);
+  });
+
+  it("does not show the role guide for failures on other steps", () => {
+    expect(
+      hasRolePermissionFailure([
+        {
+          key: "channel:general",
+          kind: "channel",
+          label: "general",
+          status: "failed",
+          error: "Missing Permissions",
+        },
+      ]),
+    ).toBe(false);
+  });
+});
+
+describe("isRetryableApplyFailure", () => {
+  it("allows retry after a Discord permission failure", () => {
+    expect(isRetryableApplyFailure("Missing Permissions", [])).toBe(true);
+    expect(
+      isRetryableApplyFailure(null, [
+        {
+          key: "role:owner",
+          kind: "role",
+          label: "Owner",
+          status: "failed",
+          error: "DiscordAPIError[50013]: Missing Permissions",
+        },
+      ]),
+    ).toBe(true);
+  });
+
+  it("does not allow retry for unrelated errors", () => {
+    expect(isRetryableApplyFailure("Unknown network error", [])).toBe(false);
+  });
+});
 
 describe("parseReplacementBlockers", () => {
   it("recognizes the legacy Czech role hierarchy error", () => {

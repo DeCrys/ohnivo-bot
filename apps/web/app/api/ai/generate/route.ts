@@ -10,6 +10,7 @@ import { assertSameOrigin, errorResponse, parseJson } from "@/lib/http";
 import { assertAiRateLimit, recordAiUsage } from "@/lib/rate-limit";
 import { assertGenerationQuota } from "@/lib/usage-limits";
 import { getServiceClient } from "@/lib/supabase/service";
+import { fetchGuildStructure } from "@/lib/discord-structure";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -17,6 +18,16 @@ export const maxDuration = 60;
 const bodySchema = z.object({
   guildId: z.string().min(5).max(25),
   prompt: z.string().min(3).max(1200),
+  mode: z.enum(["create", "restyle"]).default("create"),
+  shareServerStructure: z.boolean().default(false),
+}).superRefine((body, context) => {
+  if (body.mode === "restyle" && !body.shareServerStructure) {
+    context.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["shareServerStructure"],
+      message: "Server structure sharing must be explicitly confirmed",
+    });
+  }
 });
 
 export async function POST(request: Request) {
@@ -33,7 +44,11 @@ export async function POST(request: Request) {
     await assertGenerationQuota(session.user);
     await assertAiRateLimit(session.user.id);
 
-    const result = await generateValidatedBlueprint(prompt);
+    const serverContext =
+      body.mode === "restyle"
+        ? JSON.stringify(await fetchGuildStructure(access.guild.id))
+        : undefined;
+    const result = await generateValidatedBlueprint(prompt, serverContext);
 
     const { data, error } = await getServiceClient()
       .from("blueprints")
@@ -64,7 +79,12 @@ export async function POST(request: Request) {
       actorUserId: session.user.id,
       action: "blueprint.generate",
       guildId: access.guild.id,
-      meta: { blueprintId: data.id, demo: result.demo, model: result.model },
+      meta: {
+        blueprintId: data.id,
+        demo: result.demo,
+        model: result.model,
+        restyle: body.mode === "restyle",
+      },
     });
 
     return NextResponse.json({

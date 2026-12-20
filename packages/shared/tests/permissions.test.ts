@@ -85,16 +85,20 @@ describe("permission whitelist", () => {
     );
   });
 
-  it("requests every staff permission on the install URL", () => {
+  it("requests every staff permission and Administrator on the install URL", () => {
     expect(permissionBits(["VIEW_CHANNEL", "SEND_MESSAGES"])).toBe(3072n);
-    expect(botInstallPermissionBits()).toBe("12121904131222");
+    expect(botInstallPermissionBits()).toBe("12121904131230");
     // The bot must be allowed to grant the same permissions it assigns to staff roles.
     const installBits = BigInt(botInstallPermissionBits());
     expect(installBits & permissionBits(STAFF_EXTRA_PERMISSIONS)).toBe(
       permissionBits(STAFF_EXTRA_PERMISSIONS),
     );
+    expect(installBits & permissionBits(["ADMINISTRATOR"])).toBe(
+      permissionBits(["ADMINISTRATOR"]),
+    );
     const url = new URL(buildBotInviteUrl("123", "456"));
     expect(url.searchParams.get("guild_id")).toBe("456");
     expect(url.searchParams.get("scope")).toContain("bot");
+    expect(url.searchParams.get("permissions")).toBe("12121904131230");
   });
 });
