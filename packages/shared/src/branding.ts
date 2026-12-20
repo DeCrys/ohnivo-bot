@@ -1,7 +1,7 @@
 export const BRAND = {
   name: "Gathos",
   domain: "gathos.app",
-  supportEmail: "ahoj@gathos.app",
+  supportEmail: "support@gathos.app",
   tagline: {
     cs: "Popiš komunitu. Gathos z ní postaví server.",
     en: "Describe your community. Gathos builds the server.",
