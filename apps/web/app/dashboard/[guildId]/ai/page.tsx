@@ -69,7 +69,7 @@ export default async function AiToolsPage({ params }: { params: { guildId: strin
       id: "restyle-server",
       icon: Sparkles,
       image: "/ai-tools/video/posters/restyle.jpg",
-      video: "/ai-tools/video/Discord_server_reorganization_be…_85fcf518.mp4",
+      video: "/Discord_server_reorganization_be…_85fcf518.mp4",
       title: t("restyleTitle"),
       body: t("restyleBody"),
       badge: undefined,

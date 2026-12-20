@@ -355,6 +355,7 @@
     }
   },
   "auth": {
+    "eyebrow": "Přihlášení",
     "title": "Přihlas se přes Discord",
     "subtitle": "Potřebujeme vidět servery, které spravuješ, a ověřit, že k nim máš oprávnění. Nic nepublikujeme bez tvého potvrzení.",
     "discord": "Pokračovat přes Discord",
@@ -363,6 +364,8 @@
     "errorState": "Přihlášení vypršelo nebo se nepovedlo. Zkus to prosím znovu.",
     "errorAccess": "Discord nevrátil potřebná data. Zkontroluj oprávnění a zkus to znovu.",
     "backHome": "Zpět na úvod",
+    "whyTitle": "Stavíme s rozmyslem",
+    "whyLead": "Tři pravidla, na kterých stojí každý návrh.",
     "bullet1": "AI navrhne strukturu na míru, ne obecnou šablonu.",
     "bullet2": "Bot při instalaci žádá Administrator; AI ho ale nikdy nepřiřazuje vytvářeným rolím.",
     "bullet3": "Existující kanály zůstanou. Stavíme vedle, nemažeme."

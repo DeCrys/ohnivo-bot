@@ -355,6 +355,7 @@
     }
   },
   "auth": {
+    "eyebrow": "Sign in",
     "title": "Sign in with Discord",
     "subtitle": "We need to see the servers you manage and verify your permissions. Nothing is published without your confirmation.",
     "discord": "Continue with Discord",
@@ -363,6 +364,8 @@
     "errorState": "The sign-in expired or failed. Please try again.",
     "errorAccess": "Discord did not return the required data. Check your permissions and try again.",
     "backHome": "Back to home",
+    "whyTitle": "Built with care",
+    "whyLead": "Three rules behind every build.",
     "bullet1": "AI designs a structure for your community, not a generic template.",
     "bullet2": "The bot requests Administrator during installation; the AI never assigns it to roles it creates.",
     "bullet3": "Existing channels stay. We build alongside, never delete."
