@@ -333,6 +333,11 @@ body {
     @apply relative mx-auto w-full max-w-[1280px] bg-void;
   }
 
+  /* Content-heavy subpages use the whole viewport, topbar included. */
+  .dashboard-full-page .frame {
+    max-width: none;
+  }
+
   .pad {
     @apply px-5 sm:px-8 lg:px-10;
   }

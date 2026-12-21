@@ -8,6 +8,10 @@ const schema = z.object({
   WORKER_NAME: z.string().min(1).optional(),
   POLL_INTERVAL_MS: z.coerce.number().int().positive().default(2500),
   PRESENCE_SYNC_MS: z.coerce.number().int().positive().default(5 * 60 * 1000),
+  /** Privileged Server Members intent; required by the Welcome module. */
+  MEMBER_INTENT: z.enum(["on", "off"]).default("on"),
+  /** Privileged Message Content intent; required by the Moderation module. */
+  MESSAGE_CONTENT_INTENT: z.enum(["on", "off"]).default("on"),
 });
 
 function load() {
@@ -28,6 +32,8 @@ function load() {
     workerName: data.WORKER_NAME ?? `ohnivo-bot-${process.pid}`,
     pollIntervalMs: data.POLL_INTERVAL_MS,
     presenceSyncMs: data.PRESENCE_SYNC_MS,
+    memberIntent: data.MEMBER_INTENT === "on",
+    messageContentIntent: data.MESSAGE_CONTENT_INTENT === "on",
   };
 }
 

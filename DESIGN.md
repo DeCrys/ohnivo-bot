@@ -95,6 +95,13 @@ normal case. Sentence case everywhere in UI copy.
 - `.blueprint` / `.app-surface` = the flat `--bg` canvas.
 - `.frame` = a centered `max-w-[1280px]` column, no side borders; full-bleed on
   phones.
+- Content-heavy guild subpages (for example the module detail
+  `/dashboard/[guildId]/modules/[moduleKey]`) run in **full-page mode**: the
+  guild sidebar and guild header are dropped, the `.frame` cap is lifted for
+  both the topbar and the content (`.dashboard-full-page .frame`), and the page
+  uses the whole viewport with the shared `.pad` gutter. Register new routes in
+  `apps/web/lib/dashboard-layout.ts` (`isFullPageDashboardRoute`); the
+  `DashboardShell` and `GuildShell` wrappers handle the switch.
 - `.pad` is the shared horizontal gutter: `20px → 32px → 40px`.
 - Sections are separated by `--inner-border` rules or by space, never by
   painted grids or framed cells.

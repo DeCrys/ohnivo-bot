@@ -10,6 +10,7 @@ export const LIMITS = {
   maxNameLength: 100,
   maxTopicLength: 1024,
   maxWelcomeMessageLength: 2000,
+  maxModuleMessageLength: 1000,
   maxRules: 15,
   maxRuleLength: 200,
   maxPermissionOverwritesPerChannel: 20,

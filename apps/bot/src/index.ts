@@ -3,10 +3,22 @@ import { Client, Events, GatewayIntentBits } from "discord.js";
 import { runJob } from "./apply.js";
 import { botEnv } from "./env.js";
 import { logger } from "./logger.js";
+import {
+  handleGuildMemberAdd,
+  handleGuildMemberRemove,
+  handleGuildMemberUpdate,
+  handleMessageCreate,
+  handleModuleInteraction,
+} from "./modules.js";
 import { markGuildAbsent, markGuildPresent, syncPresence } from "./presence.js";
 import { claimJob } from "./queue.js";
 
-const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+const intents: GatewayIntentBits[] = [GatewayIntentBits.Guilds];
+if (botEnv.memberIntent) intents.push(GatewayIntentBits.GuildMembers);
+if (botEnv.messageContentIntent) {
+  intents.push(GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent);
+}
+const client = new Client({ intents });
 
 let busy = false;
 let queueTimer: NodeJS.Timeout | null = null;
@@ -33,6 +45,14 @@ client.once(Events.ClientReady, (ready) => {
     guilds: ready.guilds.cache.size,
     worker: botEnv.workerName,
   });
+  if (!botEnv.memberIntent) {
+    logger.warn("Member intent is off (MEMBER_INTENT=off); member-join modules such as Welcome will not run");
+  }
+  if (!botEnv.messageContentIntent) {
+    logger.warn(
+      "Message content intent is off (MESSAGE_CONTENT_INTENT=off); Moderation will not run",
+    );
+  }
   void syncPresence(ready);
   queueTimer = setTimeout(() => void tick(), 750);
   presenceTimer = setInterval(() => void syncPresence(ready), botEnv.presenceSyncMs);
@@ -46,6 +66,26 @@ client.on(Events.GuildCreate, (guild) => {
 client.on(Events.GuildDelete, (guild) => {
   logger.info(`Removed from guild ${guild.id}`);
   void markGuildAbsent(guild.id);
+});
+
+client.on(Events.GuildMemberAdd, (member) => {
+  void handleGuildMemberAdd(member);
+});
+
+client.on(Events.GuildMemberRemove, (member) => {
+  void handleGuildMemberRemove(member);
+});
+
+client.on(Events.GuildMemberUpdate, (oldMember, newMember) => {
+  void handleGuildMemberUpdate(oldMember, newMember);
+});
+
+client.on(Events.MessageCreate, (message) => {
+  void handleMessageCreate(message);
+});
+
+client.on(Events.InteractionCreate, (interaction) => {
+  void handleModuleInteraction(interaction);
 });
 
 client.on(Events.Error, (error) => {

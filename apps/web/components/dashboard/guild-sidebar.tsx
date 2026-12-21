@@ -21,12 +21,11 @@ export function GuildSidebar({
   const pathname = usePathname();
   const t = useTranslations("dashboard.nav");
   const td = useTranslations("dashboard");
-  const tc = useTranslations("common");
   const aiBase = `/dashboard/${guildId}/ai`;
   const items = [
     { href: `/dashboard/${guildId}`, label: t("home"), icon: Home, exact: true },
     { href: aiBase, label: t("ai"), icon: Sparkles, match: "/ai" },
-    { href: `/dashboard/${guildId}/modules`, label: t("modules"), icon: Blocks, match: "/modules", soon: true },
+    { href: `/dashboard/${guildId}/modules`, label: t("modules"), icon: Blocks, match: "/modules" },
     { href: `/dashboard/${guildId}/server`, label: t("server"), icon: Server, match: "/server" },
   ];
 
@@ -85,7 +84,6 @@ export function GuildSidebar({
               />
               <item.icon className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="flex-1">{item.label}</span>
-              {item.soon ? <Badge variant="soon">{tc("comingSoon")}</Badge> : null}
             </Link>
           );
         })}

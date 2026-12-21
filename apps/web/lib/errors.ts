@@ -21,6 +21,8 @@ export type ApiErrorCode =
   | "guild_not_found"
   | "bot_missing"
   | "replace_not_ready"
+  | "module_not_ready"
+  | "dm_failed"
   | "unknown";
 
 const STATUS: Record<ApiErrorCode, number> = {
@@ -46,6 +48,8 @@ const STATUS: Record<ApiErrorCode, number> = {
   guild_not_found: 404,
   bot_missing: 409,
   replace_not_ready: 503,
+  module_not_ready: 503,
+  dm_failed: 422,
   unknown: 500,
 };
 

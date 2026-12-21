@@ -946,5 +946,320 @@
       "replace_not_ready": "The database does not allow replacement yet. Apply migration 0005 and update the Discord bot first.",
       "unknown": "Something went wrong. Try again."
     }
+  },
+  "modules": {
+    "eyebrow": "Modules",
+    "title": "Free modules",
+    "subtitle": "Switch on welcome messages, moderation, tickets, reaction roles and levels. No extra credits required.",
+    "free": "Free",
+    "enabled": "On",
+    "disabled": "Off",
+    "planned": "Soon",
+    "configure": "Configure",
+    "toggleAria": "Turn module on or off: {name}",
+    "toggleNeedsSetup": "Set the module up first, then you can turn it on.",
+    "back": "Back to modules",
+    "save": "Save settings",
+    "saved": "Settings saved.",
+    "saveFailed": "Could not save settings.",
+    "items": {
+      "welcome": {
+        "title": "Welcome",
+        "body": "Sends a custom message when a new member joins the server."
+      },
+      "moderation": {
+        "title": "Moderation",
+        "body": "Automatically watches links, spam and banned words."
+      },
+      "tickets": {
+        "title": "Tickets",
+        "body": "A support panel with tidy tickets in separate threads."
+      },
+      "reaction_roles": {
+        "title": "Reaction roles",
+        "body": "One-click roles through a reaction on a message."
+      },
+      "levels": {
+        "title": "Levels",
+        "body": "XP for activity, levels and rewards for active members."
+      }
+    },
+    "welcome": {
+      "lead": "New members get a welcome in the channel you choose. Add roles, DMs, a goodbye message and boost thanks on top.",
+      "enabledLabel": "Module is on",
+      "enabledHint": "Turning the module off keeps its settings saved.",
+      "tabsAria": "Welcome settings sections",
+      "tabs": {
+        "join": "Join",
+        "leave": "Leave",
+        "boost": "Boost"
+      },
+      "preview": {
+        "title": "What your members will see",
+        "deviceAria": "Preview device",
+        "desktop": "Desktop",
+        "mobile": "Phone",
+        "channelFallback": "channel",
+        "botName": "Gathos",
+        "botBadge": "BOT",
+        "today": "today",
+        "sampleUser": "Alex_42",
+        "sayHi": "👋 Say hi",
+        "reactionsAria": "Reactions under the welcome"
+      },
+      "testDm": "Send me a DM",
+      "testDmPending": "Sending DM…",
+      "testDmSent": "The test message is in your DMs.",
+      "channelLabel": "Welcome channel",
+      "channelPlaceholder": "Choose a channel",
+      "channelDeleted": "The original channel is no longer in this server",
+      "channelEmpty": "There is no text channel where the welcome message could be sent.",
+      "channelsError": "Channels could not be loaded. Check that Gathos is in the server and can view channels.",
+      "formatLabel": "Message format",
+      "formats": {
+        "text": {
+          "label": "Text",
+          "hint": "A line or a paragraph with no frame."
+        },
+        "embed": {
+          "label": "Classic embed",
+          "hint": "A card with a title, text and image."
+        },
+        "panel": {
+          "label": "Panel",
+          "hint": "A card with a title, text, thumbnail and button."
+        }
+      },
+      "messageLabel": "Message text",
+      "descriptionLabel": "Description",
+      "panelDescriptionLabel": "Panel text",
+      "messagePlaceholder": "Hi '{user}', welcome to '{server}'! 👋",
+      "messageHint": "Use the variables '{user}', '{username}', '{server}' and '{memberCount}'. Leave the field empty to use the default text in the server language.",
+      "variablesAria": "Insert variable",
+      "insertVariableAria": "Insert variable {variable}",
+      "titleLabel": "Title",
+      "titlePlaceholder": "Welcome to '{server}'",
+      "colorLabel": "Colour",
+      "colorHexLabel": "Hex colour",
+      "imageLabel": "Image (URL)",
+      "imagePlaceholder": "https://…",
+      "thumbnailLabel": "Thumbnail image (URL)",
+      "footerLabel": "Footer",
+      "footerPlaceholder": "We are glad to have you here!",
+      "basicTitle": "Basics",
+      "timingTitle": "Timing",
+      "delayLabel": "Send delay",
+      "delayHint": "The welcome waits a moment after the member joins before it is sent.",
+      "delayOptions": {
+        "delay0": "Immediately",
+        "delay10": "10 seconds",
+        "delay60": "1 minute",
+        "delay300": "5 minutes"
+      },
+      "waveLabel": "Merge join waves",
+      "waveHint": "When at least the chosen number of members join within a minute, they get one shared welcome message.",
+      "waveOptions": {
+        "wave0": "Do not merge",
+        "wave5": "From 5 per minute",
+        "wave10": "From 10 per minute",
+        "wave20": "From 20 per minute"
+      },
+      "whoTitle": "Who to welcome",
+      "ignoreNewLabel": "Ignore new accounts",
+      "ignoreNewHint": "Accounts created less than the chosen time ago do not get a welcome.",
+      "ignoreOptions": {
+        "ignore0": "Do not ignore",
+        "ignore1": "Younger than 1 day",
+        "ignore7": "Younger than 7 days"
+      },
+      "rolesLabel": "Join roles",
+      "rolesHint": "Selected roles are added to the new member right after they join.",
+      "rolesEmpty": "There are no assignable roles on this server.",
+      "rolesError": "Roles could not be loaded. Check that Gathos is in the server and can manage roles.",
+      "rolesLimit": "You can pick at most 10 roles.",
+      "rolesSelected": "Selected: {count}",
+      "dmLabel": "Welcome DM",
+      "dmHint": "The message arrives in the new member DMs. Anyone with DMs closed will not receive it.",
+      "dmMessageLabel": "DM welcome text",
+      "dmMessagePlaceholder": "Hi '{username}'! Welcome to '{server}'. 👋",
+      "dmMessageHint": "Use '{user}', '{username}', '{server}' and '{memberCount}'. Leave the field empty to use the default text.",
+      "afterTitle": "After the welcome",
+      "sayHiLabel": "“Say hi” button",
+      "sayHiHint": "A button appears under the welcome so the member can greet everyone.",
+      "reactionsLabel": "Reactions under the welcome",
+      "reactionsPlaceholder": "👋, 🎉, ❤️",
+      "reactionsHint": "Up to 5 emoji separated by commas.",
+      "reactionsTooMany": "Enter at most 5 emoji.",
+      "autoDeleteLabel": "Delete old welcomes",
+      "autoDeleteHint": "Gathos cleans up old welcome messages so the channel stays tidy.",
+      "autoDeleteOptions": {
+        "autoDeleteOff": "Keep them",
+        "autoDeleteOnNew": "On the next welcome",
+        "autoDelete1h": "After 1 hour",
+        "autoDelete24h": "After 24 hours",
+        "autoDelete7d": "After 7 days"
+      },
+      "leave": {
+        "lead": "A message sent when a member leaves the server.",
+        "enabledLabel": "Send a leave message",
+        "enabledHint": "When turned off, nothing is sent and the settings stay saved.",
+        "channelLabel": "Leave message channel",
+        "channelSame": "Same as the welcome",
+        "messageLabel": "Leave message text",
+        "messagePlaceholder": "**{username}** left the server. Take care!",
+        "messageHint": "Use '{user}', '{username}', '{server}' and '{memberCount}'. Leave the field empty to use the default text."
+      },
+      "boost": {
+        "lead": "A thank-you to the member who boosts the server.",
+        "enabledLabel": "Send a boost message",
+        "enabledHint": "When turned off, nothing is sent and the settings stay saved.",
+        "channelLabel": "Boost message channel",
+        "channelSame": "Same as the welcome",
+        "messageLabel": "Boost message text",
+        "messagePlaceholder": "Thanks for boosting, '{user}'! 🚀",
+        "messageHint": "Use '{user}', '{username}', '{server}' and '{memberCount}'. Leave the field empty to use the default text."
+      }
+    },
+    "moderation": {
+      "lead": "Gathos watches messages for you and handles banned words, links, spam, ALL CAPS and mention floods.",
+      "enabledLabel": "Module is on",
+      "enabledHint": "When you turn the module off, your settings stay saved.",
+      "tabsAria": "Moderation settings sections",
+      "tabs": {
+        "filters": "Filters",
+        "actions": "Actions",
+        "exceptions": "Exceptions"
+      },
+      "rules": {
+        "badWords": "Banned words",
+        "links": "Links",
+        "invites": "Discord invites",
+        "spam": "Spam",
+        "caps": "ALL CAPS",
+        "mentions": "Too many mentions"
+      },
+      "badWordsTitle": "Banned words",
+      "badWordsLabel": "Filter banned words",
+      "badWordsHint": "Messages containing any of these words are removed automatically. Matching ignores case and diacritics.",
+      "wordsLabel": "Word list",
+      "wordsPlaceholder": "Write one word or phrase per line",
+      "wordsHint": "Up to 100 words or phrases, one per line.",
+      "wordsCount": "Entered: {count} / 100",
+      "wordsTooMany": "Enter at most 100 banned words.",
+      "domainsCount": "Entered: {count} / 50",
+      "domainsTooMany": "Enter at most 50 domains.",
+      "linksTitle": "Links & invites",
+      "linksLabel": "Filter links",
+      "linksHint": "Removes messages with http/https links or www addresses, except allowed domains.",
+      "domainsLabel": "Allowed domains",
+      "domainsPlaceholder": "youtube.com\ngithub.com",
+      "domainsHint": "One domain per line. Subdomains are allowed too. Leave empty to block every link.",
+      "invitesLabel": "Block Discord invites",
+      "invitesHint": "Removes discord.gg, discord.com/invite and similar invite links.",
+      "spamTitle": "Spam",
+      "spamLabel": "Filter message spam",
+      "spamHint": "When a member sends too many messages in a short time, the extra ones are removed.",
+      "spamMaxLabel": "Maximum messages",
+      "spamWindowLabel": "Time window",
+      "spamMaxOptions": {
+        "max3": "3 messages",
+        "max5": "5 messages",
+        "max10": "10 messages"
+      },
+      "spamWindowOptions": {
+        "window5": "5 seconds",
+        "window10": "10 seconds",
+        "window30": "30 seconds",
+        "window60": "1 minute"
+      },
+      "capsTitle": "ALL CAPS",
+      "capsLabel": "Filter shouting",
+      "capsHint": "Removes messages written mostly in capital letters.",
+      "capsPercentLabel": "Share of capitals",
+      "capsMinLengthLabel": "Only for messages from",
+      "capsPercentOptions": {
+        "caps50": "50%",
+        "caps70": "70%",
+        "caps90": "90%"
+      },
+      "capsMinLengthOptions": {
+        "chars6": "6 characters",
+        "chars10": "10 characters",
+        "chars20": "20 characters"
+      },
+      "mentionsTitle": "Mentions",
+      "mentionsLabel": "Limit mentions",
+      "mentionsHint": "Removes messages that ping too many users or roles at once.",
+      "maxMentionsLabel": "Maximum mentions per message",
+      "maxMentionsOptions": {
+        "mentions2": "2 mentions",
+        "mentions3": "3 mentions",
+        "mentions5": "5 mentions",
+        "mentions10": "10 mentions"
+      },
+      "actionsTitle": "What happens on a violation",
+      "actionsLead": "Gathos always deletes the message. You can also add a timeout, a DM notice and a log channel.",
+      "timeoutLabel": "Timeout for the author",
+      "timeoutHint": "Discord stops the member from writing for the selected time.",
+      "timeoutOptions": {
+        "timeout0": "No timeout",
+        "timeout60": "1 minute",
+        "timeout300": "5 minutes",
+        "timeout600": "10 minutes",
+        "timeout3600": "1 hour",
+        "timeout86400": "24 hours"
+      },
+      "notifyLabel": "Notify the author in DM",
+      "notifyHint": "Sends a short message explaining why Gathos removed their message. Closed DMs are skipped.",
+      "logLabel": "Log channel",
+      "logHint": "Every action is posted here as an embed with the reason and original message.",
+      "logPlaceholder": "Choose a channel",
+      "logNone": "No log channel",
+      "logDeleted": "The original channel is no longer on the server",
+      "exceptionsTitle": "Who and where is left alone",
+      "exceptionsLead": "Selected roles and channels skip the rules. Server owners and moderators with Manage Messages permission are always exempt.",
+      "exemptSelected": "Selected: {count}",
+      "exemptLimit": "You can pick up to {max}.",
+      "exemptRolesLabel": "Roles without moderation",
+      "exemptRolesHint": "Members with any of these roles are never touched by moderation.",
+      "exemptRolesEmpty": "There are no other roles on this server.",
+      "exemptRolesError": "Roles could not be loaded. Check that Gathos is on the server and can see roles.",
+      "exemptChannelsLabel": "Channels without moderation",
+      "exemptChannelsHint": "Moderation ignores messages in these channels.",
+      "exemptChannelsEmpty": "There are no text channels on this server.",
+      "exemptChannelsError": "Channels could not be loaded.",
+      "preview": {
+        "title": "Live preview",
+        "testLabel": "Try a message",
+        "testPlaceholder": "Type a message to test the rules…",
+        "sampleMessage": "Hey everyone! Check out https://example.com and join in.",
+        "testHint": "The test checks banned words, links, invites, ALL CAPS and mentions. Spam depends on message speed and is checked live by the bot.",
+        "clean": "This message would go through untouched.",
+        "blocked": "Gathos would remove this message.",
+        "channelFallback": "mod-log",
+        "sampleUser": "Novák_42",
+        "today": "today",
+        "deleted": "Deleted by Gathos",
+        "whatHappens": "What happens next",
+        "actionDelete": "Message deleted",
+        "actionTimeout": "Timeout: {duration}",
+        "actionDm": "DM notice",
+        "actionLog": "Log channel",
+        "actionNoLog": "No log channel",
+        "nothingHappens": "Nothing — the message stays."
+      }
+    },
+    "errors": {
+      "channel_required": "Pick a welcome channel first.",
+      "rule_required": "Turn on at least one moderation rule first.",
+      "bad_words_required": "Add at least one banned word or turn the filter off.",
+      "module_unavailable": "This module is not available yet.",
+      "forbidden": "You do not have access to this server.",
+      "not_found": "Module not found.",
+      "invalid_input": "Check the values you entered.",
+      "not_ready": "Modules are not ready yet. Try again in a moment.",
+      "dm_failed": "The DM could not be delivered. Check that you accept DMs from server members.",
+      "unknown": "Something went wrong. Try again."
+    }
   }
 }

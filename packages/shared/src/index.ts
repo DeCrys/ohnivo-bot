@@ -4,6 +4,7 @@ export * from "./bot-i18n.js";
 export * from "./credit-packs.js";
 export * from "./branding.js";
 export * from "./limits.js";
+export * from "./modules.js";
 export * from "./permissions.js";
 export * from "./plans.js";
 export * from "./progress.js";

@@ -946,5 +946,320 @@
       "replace_not_ready": "Databáze ještě nepovoluje nahrazení. Nejdřív aplikuj migraci 0005 a aktualizuj Discord bota.",
       "unknown": "Něco se pokazilo. Zkus to znovu."
     }
+  },
+  "modules": {
+    "eyebrow": "Moduly",
+    "title": "Moduly zdarma",
+    "subtitle": "Zapni si uvítání, moderaci, tickety, reaction roles a levely. Nastavíš je bez dalších kreditů.",
+    "free": "Zdarma",
+    "enabled": "Zapnuto",
+    "disabled": "Vypnuto",
+    "planned": "Brzy",
+    "configure": "Nastavit",
+    "toggleAria": "Zapnout nebo vypnout modul: {name}",
+    "toggleNeedsSetup": "Nejdřív modul nastav, pak ho můžeš zapnout.",
+    "back": "Zpět na moduly",
+    "save": "Uložit nastavení",
+    "saved": "Nastavení je uložené.",
+    "saveFailed": "Nastavení se nepodařilo uložit.",
+    "items": {
+      "welcome": {
+        "title": "Uvítání",
+        "body": "Pošle vlastní zprávu, když se na server připojí nový člen."
+      },
+      "moderation": {
+        "title": "Moderace",
+        "body": "Automaticky hlídá odkazy, spam a zakázaná slova."
+      },
+      "tickets": {
+        "title": "Tickety",
+        "body": "Panel podpory s přehlednými tickety v samostatných vláknech."
+      },
+      "reaction_roles": {
+        "title": "Reaction roles",
+        "body": "Role na jedno kliknutí přes reakci na zprávě."
+      },
+      "levels": {
+        "title": "Levely",
+        "body": "XP za aktivitu, úrovně a odměny pro aktivní členy."
+      }
+    },
+    "welcome": {
+      "lead": "Nový člen dostane uvítání do vybraného kanálu. Můžeš přidat role, DM, zprávu o odchodu i poděkování za boost.",
+      "enabledLabel": "Modul je zapnutý",
+      "enabledHint": "Když modul vypneš, nastavení zůstane uložené.",
+      "tabsAria": "Sekce nastavení uvítání",
+      "tabs": {
+        "join": "Příchod",
+        "leave": "Odchod",
+        "boost": "Boost"
+      },
+      "preview": {
+        "title": "Co uvidí tvoji členové",
+        "deviceAria": "Zařízení náhledu",
+        "desktop": "Počítač",
+        "mobile": "Telefon",
+        "channelFallback": "kanál",
+        "botName": "Gathos",
+        "botBadge": "BOT",
+        "today": "dnes",
+        "sampleUser": "Novák_42",
+        "sayHi": "👋 Řekni ahoj",
+        "reactionsAria": "Reakce pod uvítáním"
+      },
+      "testDm": "Poslat mi DM",
+      "testDmPending": "Posílám DM…",
+      "testDmSent": "Zkušební zpráva ti dorazila do DM.",
+      "channelLabel": "Kanál pro uvítání",
+      "channelPlaceholder": "Vyber kanál",
+      "channelDeleted": "Původní kanál už na serveru není",
+      "channelEmpty": "Na serveru není žádný textový kanál, kam by se uvítání dalo poslat.",
+      "channelsError": "Kanály se nepodařilo načíst. Zkontroluj, že je Gathos na serveru a má oprávnění kanály vidět.",
+      "formatLabel": "Formát zprávy",
+      "formats": {
+        "text": {
+          "label": "Text",
+          "hint": "Jeden řádek nebo odstavec bez rámce."
+        },
+        "embed": {
+          "label": "Klasický embed",
+          "hint": "Karta s titulkem, textem a obrázkem."
+        },
+        "panel": {
+          "label": "Panel",
+          "hint": "Karta s titulkem, textem, náhledem a tlačítkem."
+        }
+      },
+      "messageLabel": "Text zprávy",
+      "descriptionLabel": "Popis",
+      "panelDescriptionLabel": "Text panelu",
+      "messagePlaceholder": "Ahoj '{user}', vítej na '{server}'! 👋",
+      "messageHint": "Použij proměnné '{user}', '{username}', '{server}' a '{memberCount}'. Prázdné pole použije výchozí text podle jazyka serveru.",
+      "variablesAria": "Vložit proměnnou",
+      "insertVariableAria": "Vložit proměnnou {variable}",
+      "titleLabel": "Titulek",
+      "titlePlaceholder": "Vítej na '{server}'",
+      "colorLabel": "Barva",
+      "colorHexLabel": "Hex barva",
+      "imageLabel": "Obrázek (URL)",
+      "imagePlaceholder": "https://…",
+      "thumbnailLabel": "Náhledový obrázek (URL)",
+      "footerLabel": "Patička",
+      "footerPlaceholder": "Těšíme se na tebe!",
+      "basicTitle": "Základní",
+      "timingTitle": "Načasování",
+      "delayLabel": "Zpoždění odeslání",
+      "delayHint": "Po příchodu se chvíli počká, pak se uvítání pošle.",
+      "delayOptions": {
+        "delay0": "Hned",
+        "delay10": "10 sekund",
+        "delay60": "1 minuta",
+        "delay300": "5 minut"
+      },
+      "waveLabel": "Slučovat vlny příchodů",
+      "waveHint": "Když se za minutu připojí aspoň zvolený počet členů, dostanou jednu společnou zprávu.",
+      "waveOptions": {
+        "wave0": "Neslučovat",
+        "wave5": "Od 5 za minutu",
+        "wave10": "Od 10 za minutu",
+        "wave20": "Od 20 za minutu"
+      },
+      "whoTitle": "Koho přivítat",
+      "ignoreNewLabel": "Ignorovat nové účty",
+      "ignoreNewHint": "Účty vytvořené před méně než zvolenou dobou nedostanou uvítání.",
+      "ignoreOptions": {
+        "ignore0": "Neignorovat",
+        "ignore1": "Mladší než 1 den",
+        "ignore7": "Mladší než 7 dní"
+      },
+      "rolesLabel": "Role při příchodu",
+      "rolesHint": "Vybrané role se novému členovi přidají hned po příchodu.",
+      "rolesEmpty": "Na serveru nejsou žádné přiřaditelné role.",
+      "rolesError": "Role se nepodařilo načíst. Zkontroluj, že je Gathos na serveru a má oprávnění spravovat role.",
+      "rolesLimit": "Můžeš vybrat nejvýš 10 rolí.",
+      "rolesSelected": "Vybráno: {count}",
+      "dmLabel": "Uvítání do DM",
+      "dmHint": "Zpráva přijde novému členovi do přímých zpráv. Kdo má DM zavřené, ji nedostane.",
+      "dmMessageLabel": "Text DM uvítání",
+      "dmMessagePlaceholder": "Ahoj '{username}'! Vítej na '{server}'. 👋",
+      "dmMessageHint": "Použij '{user}', '{username}', '{server}' a '{memberCount}'. Prázdné pole použije výchozí text.",
+      "afterTitle": "Po uvítání",
+      "sayHiLabel": "Tlačítko „Řekni ahoj“",
+      "sayHiHint": "Pod uvítáním se objeví tlačítko, kterým člen pozdraví ostatní.",
+      "reactionsLabel": "Reakce pod uvítáním",
+      "reactionsPlaceholder": "👋, 🎉, ❤️",
+      "reactionsHint": "Maximálně 5 emoji oddělených čárkou.",
+      "reactionsTooMany": "Zadej nejvýš 5 emoji.",
+      "autoDeleteLabel": "Mazání starých uvítání",
+      "autoDeleteHint": "Staré uvítací zprávy Gathos uklidí, aby kanál zůstal přehledný.",
+      "autoDeleteOptions": {
+        "autoDeleteOff": "Nemazat",
+        "autoDeleteOnNew": "Při dalším uvítání",
+        "autoDelete1h": "Po 1 hodině",
+        "autoDelete24h": "Po 24 hodinách",
+        "autoDelete7d": "Po 7 dnech"
+      },
+      "leave": {
+        "lead": "Zpráva, která se pošle, když člen server opustí.",
+        "enabledLabel": "Posílat zprávu o odchodu",
+        "enabledHint": "Když vypneš, zpráva se nepošle a nastavení zůstane uložené.",
+        "channelLabel": "Kanál pro zprávu o odchodu",
+        "channelSame": "Stejný jako uvítání",
+        "messageLabel": "Text zprávy o odchodu",
+        "messagePlaceholder": "**{username}** opustil server. Ať se daří!",
+        "messageHint": "Použij '{user}', '{username}', '{server}' a '{memberCount}'. Prázdné pole použije výchozí text."
+      },
+      "boost": {
+        "lead": "Poděkování členovi, který server podpoří boosterem.",
+        "enabledLabel": "Posílat zprávu za boost",
+        "enabledHint": "Když vypneš, zpráva se nepošle a nastavení zůstane uložené.",
+        "channelLabel": "Kanál pro zprávu za boost",
+        "channelSame": "Stejný jako uvítání",
+        "messageLabel": "Text zprávy za boost",
+        "messagePlaceholder": "Díky za boost, '{user}'! 🚀",
+        "messageHint": "Použij '{user}', '{username}', '{server}' a '{memberCount}'. Prázdné pole použije výchozí text."
+      }
+    },
+    "moderation": {
+      "lead": "Gathos automaticky hlídá zprávy a řeší zakázaná slova, odkazy, spam, CAPS i hromadné zmínky.",
+      "enabledLabel": "Modul je zapnutý",
+      "enabledHint": "Když modul vypneš, nastavení zůstane uložené.",
+      "tabsAria": "Sekce nastavení moderace",
+      "tabs": {
+        "filters": "Filtry",
+        "actions": "Tresty",
+        "exceptions": "Výjimky"
+      },
+      "rules": {
+        "badWords": "Zakázaná slova",
+        "links": "Odkazy",
+        "invites": "Pozvánky na Discord",
+        "spam": "Spam",
+        "caps": "CAPS",
+        "mentions": "Příliš mnoho zmínek"
+      },
+      "badWordsTitle": "Zakázaná slova",
+      "badWordsLabel": "Filtrovat zakázaná slova",
+      "badWordsHint": "Zprávy s některým z těchto slov se automaticky smažou. Na velikosti písmen ani diakritice nezáleží.",
+      "wordsLabel": "Seznam slov",
+      "wordsPlaceholder": "Každé slovo nebo frázi napiš na nový řádek",
+      "wordsHint": "Nejvýš 100 slov nebo frází, každé na vlastním řádku.",
+      "wordsCount": "Zadáno: {count} / 100",
+      "wordsTooMany": "Zadej nejvýš 100 zakázaných slov.",
+      "domainsCount": "Zadáno: {count} / 50",
+      "domainsTooMany": "Zadej nejvýš 50 domén.",
+      "linksTitle": "Odkazy a pozvánky",
+      "linksLabel": "Filtrovat odkazy",
+      "linksHint": "Smaže zprávy s odkazy http/https nebo adresami www, kromě povolených domén.",
+      "domainsLabel": "Povolené domény",
+      "domainsPlaceholder": "youtube.com\ngithub.com",
+      "domainsHint": "Jedna doména na řádek. Povolí se i její poddomény. Prázdné pole zablokuje všechny odkazy.",
+      "invitesLabel": "Blokovat pozvánky na Discord",
+      "invitesHint": "Smaže odkazy typu discord.gg, discord.com/invite a podobné pozvánky.",
+      "spamTitle": "Spam",
+      "spamLabel": "Filtrovat spam zpráv",
+      "spamHint": "Když člen pošle příliš mnoho zpráv v krátké době, ty nad limit se smažou.",
+      "spamMaxLabel": "Nejvýš zpráv",
+      "spamWindowLabel": "Časové okno",
+      "spamMaxOptions": {
+        "max3": "3 zprávy",
+        "max5": "5 zpráv",
+        "max10": "10 zpráv"
+      },
+      "spamWindowOptions": {
+        "window5": "5 sekund",
+        "window10": "10 sekund",
+        "window30": "30 sekund",
+        "window60": "1 minuta"
+      },
+      "capsTitle": "Velká písmena (CAPS)",
+      "capsLabel": "Filtrovat křik velkými písmeny",
+      "capsHint": "Smaže zprávy psané převážně velkými písmeny.",
+      "capsPercentLabel": "Podíl velkých písmen",
+      "capsMinLengthLabel": "Až od délky zprávy",
+      "capsPercentOptions": {
+        "caps50": "50 %",
+        "caps70": "70 %",
+        "caps90": "90 %"
+      },
+      "capsMinLengthOptions": {
+        "chars6": "6 znaků",
+        "chars10": "10 znaků",
+        "chars20": "20 znaků"
+      },
+      "mentionsTitle": "Zmínky",
+      "mentionsLabel": "Omezit počet zmínek",
+      "mentionsHint": "Smaže zprávy, které naráz označí příliš mnoho uživatelů nebo rolí.",
+      "maxMentionsLabel": "Nejvýš zmínek na zprávu",
+      "maxMentionsOptions": {
+        "mentions2": "2 zmínky",
+        "mentions3": "3 zmínky",
+        "mentions5": "5 zmínek",
+        "mentions10": "10 zmínek"
+      },
+      "actionsTitle": "Co se stane při porušení",
+      "actionsLead": "Gathos zprávu vždy smaže. Navíc může dát timeout, napsat autorovi do DM a zapsat zásah do logu.",
+      "timeoutLabel": "Timeout pro autora",
+      "timeoutHint": "Discord na zvolenou dobu zabrání členovi psát.",
+      "timeoutOptions": {
+        "timeout0": "Bez timeoutu",
+        "timeout60": "1 minuta",
+        "timeout300": "5 minut",
+        "timeout600": "10 minut",
+        "timeout3600": "1 hodina",
+        "timeout86400": "24 hodin"
+      },
+      "notifyLabel": "Upozornit autora do DM",
+      "notifyHint": "Pošle krátkou zprávu s důvodem smazání. Kdo má DM zavřené, ji nedostane.",
+      "logLabel": "Logovací kanál",
+      "logHint": "Každý zásah se sem zapíše jako embed s důvodem a původní zprávou.",
+      "logPlaceholder": "Vyber kanál",
+      "logNone": "Bez logovacího kanálu",
+      "logDeleted": "Původní kanál už na serveru není",
+      "exceptionsTitle": "Koho a kde moderace neřeší",
+      "exceptionsLead": "Vybraní členové a kanály jsou z pravidel vyjmutí. Majitelé serveru a moderátoři s oprávněním Spravovat zprávy jsou vyjmutí vždy.",
+      "exemptSelected": "Vybráno: {count}",
+      "exemptLimit": "Můžeš vybrat nejvýš {max}.",
+      "exemptRolesLabel": "Role bez moderace",
+      "exemptRolesHint": "Členové s některou z těchto rolí nebudou moderací řešeni.",
+      "exemptRolesEmpty": "Na serveru nejsou žádné další role.",
+      "exemptRolesError": "Role se nepodařilo načíst. Zkontroluj, že je Gathos na serveru a má oprávnění role vidět.",
+      "exemptChannelsLabel": "Kanály bez moderace",
+      "exemptChannelsHint": "Zprávy v těchto kanálech moderace ignoruje.",
+      "exemptChannelsEmpty": "Na serveru nejsou žádné textové kanály.",
+      "exemptChannelsError": "Kanály se nepodařilo načíst.",
+      "preview": {
+        "title": "Živý náhled",
+        "testLabel": "Vyzkoušej zprávu",
+        "testPlaceholder": "Napiš zprávu a otestuj pravidla…",
+        "sampleMessage": "Ahoj všem! Mrkni na https://example.com a přidej se.",
+        "testHint": "Test prověří zakázaná slova, odkazy, pozvánky, CAPS a zmínky. Spam závisí na rychlosti zpráv a hlídá ho bot naživo.",
+        "clean": "Tahle zpráva by prošla bez zásahu.",
+        "blocked": "Gathos by tuhle zprávu smazal.",
+        "channelFallback": "mod-log",
+        "sampleUser": "Novák_42",
+        "today": "dnes",
+        "deleted": "Smazáno Gathosem",
+        "whatHappens": "Co se stane dál",
+        "actionDelete": "Zpráva smazána",
+        "actionTimeout": "Timeout: {duration}",
+        "actionDm": "Upozornění do DM",
+        "actionLog": "Zápis do logu",
+        "actionNoLog": "Bez logu",
+        "nothingHappens": "Nic – zpráva zůstane."
+      }
+    },
+    "errors": {
+      "channel_required": "Nejdřív vyber kanál pro uvítání.",
+      "rule_required": "Nejdřív zapni aspoň jedno pravidlo moderace.",
+      "bad_words_required": "Přidej aspoň jedno zakázané slovo, nebo filtr vypni.",
+      "module_unavailable": "Tento modul zatím není dostupný.",
+      "forbidden": "K tomuto serveru nemáš oprávnění.",
+      "not_found": "Modul nebyl nalezen.",
+      "invalid_input": "Zkontroluj vyplněné hodnoty.",
+      "not_ready": "Moduly zatím nejsou připravené. Zkus to za chvíli.",
+      "dm_failed": "Zprávu do DM se nepodařilo doručit. Zkontroluj, že máš otevřené DM od členů serveru.",
+      "unknown": "Něco se pokazilo. Zkus to znovu."
+    }
   }
 }

@@ -39,6 +39,16 @@ export interface GuildMemberRow {
   synced_at: string;
 }
 
+export interface GuildModuleRow {
+  guild_id: string;
+  module_key: import("@ohnivo/shared").ModuleKey;
+  enabled: boolean;
+  config: Record<string, unknown>;
+  updated_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface BlueprintRow {
   id: string;
   user_id: string;

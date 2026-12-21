@@ -14,7 +14,7 @@ function sectionImage(pathname: string, guildId: string): string | null {
   const base = `/dashboard/${guildId}`;
   if (path === base) return "/Gathos-domu.png";
   if (path === `${base}/ai`) return "/Gathos-ai-nastroje.png";
-  if (path === `${base}/modules`) return "/Gathos-moduly.png";
+  if (path === `${base}/modules` || path.startsWith(`${base}/modules/`)) return "/Gathos-moduly.png";
   if (path === `${base}/server`) return "/Gathos-server.png";
   return null;
 }
