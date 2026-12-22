@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Blocks, Sparkles } from "lucide-react";
-import { buttonClasses, Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { PixelButton } from "@/components/ui/pixel-button";
 import { Alert, Badge, Card } from "@/components/ui/primitives";
 
 export function SetupChoice({ guildId }: { guildId: string }) {
@@ -51,12 +51,13 @@ export function SetupChoice({ guildId }: { guildId: string }) {
           <p className="mt-3 max-w-[46ch] flex-1 text-[15px] leading-[1.55] text-chalk-400">
             {t("aiBody")}
           </p>
-          <Link
+          <PixelButton
             href={`/dashboard/${guildId}/ai/new`}
-            className={buttonClasses("primary", "lg", "mt-8 w-full")}
+            size="lg"
+            className="mt-8 w-full"
           >
             {t("aiCta")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          </PixelButton>
         </Card>
 
         <Card className="flex h-full flex-col">

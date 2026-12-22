@@ -1,15 +1,18 @@
 import type { ButtonHTMLAttributes } from "react";
+import { PixelCanvas } from "@/components/ui/pixel-canvas";
 import { cn } from "@/lib/utils";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "outline";
 export type ButtonSize = "sm" | "md" | "lg";
 
 /**
- * One primary violet control, one quiet outlined control, three restrained
- * text actions. All share the same radius, type treatment and 180ms feedback.
+ * Primary actions share the pixel button surface (`.btn-pixel`) with a canvas
+ * overlay for pointer light and click waves; secondary actions stay outlined
+ * and quieter variants remain text-only. All share the same radius, type
+ * treatment and 180ms feedback.
  */
 const variants: Record<ButtonVariant, string> = {
-  primary: "btn-hatch",
+  primary: "btn-pixel",
   secondary: "btn-wire",
   ghost: "text-chalk-400 hover:text-chalk hover:bg-white/[0.03]",
   danger:
@@ -41,6 +44,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: ButtonSize;
 }
 
-export function Button({ variant = "primary", size = "md", className, ...props }: ButtonProps) {
-  return <button className={buttonClasses(variant, size, className)} {...props} />;
+export function Button({ variant = "primary", size = "md", className, children, ...props }: ButtonProps) {
+  return (
+    <button className={buttonClasses(variant, size, className)} {...props}>
+      {variant === "primary" ? <PixelCanvas /> : null}
+      {children}
+    </button>
+  );
 }

@@ -18,6 +18,7 @@ import { progressCounts } from "@ohnivo/shared";
 import { Badge } from "@/components/ui/primitives";
 import { RoleHierarchyGuide } from "@/components/ai/role-hierarchy-guide";
 import { Button, buttonClasses } from "@/components/ui/button";
+import { PixelButton } from "@/components/ui/pixel-button";
 import {
   hasRolePermissionFailure,
   isDiscordMissingPermissionsError,
@@ -302,14 +303,14 @@ export function ApplyProgress({ job: initialJob, guildId, realtime }: ApplyProgr
               <h2 className="mt-2 text-[18px] font-medium text-white">{t("completedTitle")}</h2>
               <p className="mt-1 max-w-md text-sm text-chalk-400">{t("completedBody")}</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
-                <a
+                <PixelButton
                   href={`https://discord.com/channels/${guildId}`}
                   target="_blank"
                   rel="noreferrer"
-                  className={buttonClasses("primary", "md")}
+                  size="md"
                 >
                   {t("openDiscord")}
-                </a>
+                </PixelButton>
                 <Link href={`/dashboard/${guildId}`} className={buttonClasses("secondary", "md")}>
                   {t("back")}
                 </Link>

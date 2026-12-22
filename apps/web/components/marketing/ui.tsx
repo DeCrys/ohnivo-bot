@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
+import { PixelButton } from "@/components/ui/pixel-button";
 import { cn } from "@/lib/utils";
 
 export function ArrowUpRight({ className }: { className?: string }) {
@@ -218,9 +218,9 @@ export function CtaBand({
             {title}
           </h2>
           <p className="mt-4 max-w-[34rem] text-[17px] leading-relaxed text-chalk-400">{body}</p>
-          <Link href={href} className="btn-hatch focus-ring mt-8">
+          <PixelButton href={href} size="md" className="mt-8">
             {button}
-          </Link>
+          </PixelButton>
           {note ? (
             <p className="mt-5 text-[13px] leading-relaxed text-chalk-500">{note}</p>
           ) : null}

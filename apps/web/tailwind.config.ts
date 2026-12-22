@@ -41,6 +41,14 @@ const config: Config = {
           400: "#54c7ff",
           500: "#22a8f0",
         },
+        status: {
+          online: "var(--status-online)",
+          offline: "var(--status-offline)",
+        },
+        pixel: {
+          build: "var(--pixel-build)",
+          install: "var(--pixel-install)",
+        },
 
         // Marketing surfaces (formerly "void"/"chalk"/"wire" blueprint).
         void: {
@@ -70,6 +78,7 @@ const config: Config = {
         tick: "var(--radius-control)",
         panel: "var(--radius-inner)",
         card: "var(--radius-card)",
+        tile: "var(--radius-tile)",
         inner: "var(--radius-inner)",
         control: "var(--radius-control)",
         pill: "var(--radius-pill)",

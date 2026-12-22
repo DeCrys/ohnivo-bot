@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import { HeroBackdrop } from "@/components/marketing/hero-backdrop";
 import { HeroDemo } from "@/components/marketing/hero-demo";
 import { cn } from "@/lib/utils";
@@ -159,9 +160,9 @@ export function Hero() {
             />
             <div className="relative z-10 flex items-center justify-between gap-3 border-t border-white/5 p-2 pl-4 sm:pl-5">
               <span className="hidden text-[12px] text-chalk-500 sm:inline">{t("promptHint")}</span>
-              <button type="submit" disabled={!ready} className="btn-hatch focus-ring ml-auto shrink-0">
+              <Button type="submit" disabled={!ready} className="ml-auto shrink-0">
                 {t("cta")}
-              </button>
+              </Button>
             </div>
           </form>
           </div>

@@ -1,5 +1,67 @@
 # Changelog
 
+## Pixelová primární tlačítka na všech stránkách – 2026-12-22
+
+### Změněno
+- Primární varianta `Button` / `buttonClasses("primary")` je nově `.btn-pixel` místo `.btn-hatch`, takže všechny primární akce v dashboardu, AI editorech, billing panelu, adminu, loginu, marketingu i na ceníku mají stejný pixelový vzhled, mřížku, horní highlight, záři a canvas efekt (hover kolem kurzoru + kliková vlna). Zakázaný stav má vlastní ztlumený styl.
+- Canvas efekt je vytažený do `apps/web/components/ui/pixel-canvas.tsx`; `Button` ho mountuje pro `variant="primary"` a `PixelButton` pro odkazy. Řádek `.btn-hatch` v `globals.css` byl odstraněn, protože už ho nic nepoužívá.
+- Všechny dosavadní ruční primární odkazy/tlačítka (`btn-hatch` a `buttonClasses("primary")`) byly převedeny na `PixelButton` nebo `Button`: login, `/dashboard/[guildId]` (instalace bota), `/dashboard/[guildId]/server` (pozvánka bota), AI new/restyle upozornění na plán, `SetupChoice`, `PromptForm`, `PlanPicker`, `ApplyProgress`, prázdný stav serverů, marketingový hero, `CtaBand`, `/pricing` a ceníkové karty.
+- Akce „Nainstalovat / Přidat bota“ používají červený token `--pixel-install`; ostatní primární akce výchozí fialový `--pixel-build`. Sekundární tlačítka zůstávají `.btn-wire`.
+- `DESIGN.md` aktualizován (primární varianta, `PixelButton`, `PixelCanvas`, tokeny).
+
+### Důležité soubory
+- `apps/web/components/ui/pixel-canvas.tsx`, `apps/web/components/ui/pixel-button.tsx`, `apps/web/components/ui/button.tsx`
+- `apps/web/app/globals.css`, `apps/web/components/marketing/*`, `apps/web/components/billing/plan-picker.tsx`, `apps/web/components/ai/apply-progress.tsx`
+- `apps/web/app/login/page.tsx`, `apps/web/app/pricing/page.tsx`, `apps/web/app/dashboard/[guildId]/page.tsx`, `apps/web/app/dashboard/[guildId]/server/page.tsx`, `apps/web/app/dashboard/servers/page.tsx`
+
+## Instalační návod bota a červené pixelové tlačítko – 2026-12-22
+
+### Změněno
+- Na `/dashboard/new/[guildId]` bez bota je CTA **Nainstalovat bota** červené `PixelButton` (`--pixel-install`, `size="lg"`, otevírá pozvánku v Discordu); karta serveru na tuto stránku dál vede přes **Nainstalovat bota**.
+- `RoleHierarchyGuide` má variantu `install` s nadpisem „Po instalaci přetáhni Gathos nahoru“ a kroky: 1. nainstaluj bota, 2. otevři Nastavení serveru → Role, 3. přetáhni Gathos nad role, které má spravovat, a zapni mu Spravovat role (včetně poznámky o zamčeném přepínači), 4. vrať se a spusť stavbu. Opravný návod při selhání stavby zůstal beze změny.
+- Nová klientská komponenta `BotPresenceReturnRefresh` po návratu z Discordu (focus/visibilitychange/pageshow) zavolá `POST /api/guilds/{id}/presence` a `router.refresh()`, takže stránka sama obnoví stav bota.
+- `PixelButton` zeslabuje rozsvícené pixely pod kurzorem (`HOVER_ALPHA` 0.62 → 0.34, síla 0.95 → 0.85), aby bílý text zůstal dobře čitelný; přibyly props `size`, `target` a `rel`.
+- Obrázek na kartě serveru má `object-position: 50% 20%`, aby nebyla uříznutá anténa robota.
+
+### Důležité soubory
+- `apps/web/app/dashboard/new/[guildId]/page.tsx`
+- `apps/web/components/ui/pixel-button.tsx`, `apps/web/components/dashboard/bot-return-refresh.tsx`
+- `apps/web/components/ai/role-hierarchy-guide.tsx`, `apps/web/components/dashboard/guild-card.tsx`
+- `apps/web/messages/cs.json`, `apps/web/messages/en.json`
+
+## Pixelová tlačítka na kartách serverů – 2026-12-22
+
+### Přidáno
+- Vlastní komponenta `PixelButton` (`apps/web/components/ui/pixel-button.tsx`) – odkazové tlačítko se stejnou velikostí a rádiusem jako `buttonClasses("primary", "sm")`. Barvu bere z propu `color`; na kartách používá tokeny `--pixel-build` (`#632BFD`) pro **Nová stavba** a `--pixel-install` (`#FD2B2B`) pro **Nainstalovat bota**, text zůstává bílý.
+- Vzhled `.btn-pixel`: jemná statická mřížka 3px čtverečků po 4px, světlejší horní hrana a měkká záře pod tlačítkem v barvě tlačítka (`color-mix`). Hover rozsvěcuje čtverečky kolem kurzoru (poloměr 34 px) a občas náhodně problikne pixel; klik spustí vlnu z místa stisku, aniž by zdržel navigaci.
+- Animace běží přes `requestAnimationFrame` jen při hoveru, vlně nebo doznívání; v klidu se smyčka zastaví. `prefers-reduced-motion` vypne canvasové animace i přechody a tlačítko zůstane statické.
+
+### Změněno
+- `apps/web/components/dashboard/guild-card.tsx` používá `PixelButton` pro primární akci karty místo běžného `.btn-hatch`; sekundární **Otevřít přehled** a ikona Discordu zůstávají beze změny.
+- Tokeny `--pixel-build` / `--pixel-install` přibyly do `globals.css` a `tailwind.config.ts` (`pixel.build`, `pixel.install`); `DESIGN.md` popisuje komponentu a tokeny.
+
+### Důležité soubory
+- `apps/web/components/ui/pixel-button.tsx`, `apps/web/components/dashboard/guild-card.tsx`
+- `apps/web/app/globals.css`, `apps/web/tailwind.config.ts`, `DESIGN.md`
+
+## Seznam serverů jako karty se statistikami – 2026-12-22
+
+### Změněno
+- `/dashboard/servers` zobrazuje každý server jako kartu (~180 px, radius 10 px, tenký border, světlý proužek na horní hraně): vlevo artwork přes celou výšku panelu (~240 px; Discord banner nebo ikona `?size=512` přes `object-cover`, bez ikony gradient s počátečním písmenem), jehož pravá čtvrtina plynule přechází do karty; vpravo název, stav bota s barevnou tečkou, oddělovač a statistiky „ikona Popisek hodnota“: členové, kanály, role a poslední stavba (datum nebo „Zatím žádná“). Server bez bota místo statistik zobrazí text „Po instalaci bota uvidíš kanály, role a stavby.“
+- Hover zvedne border a mírně přiblíží artwork (jen na zařízeních s hoverem, respektuje `prefers-reduced-motion`).
+- Každá karta má textové tlačítko **Nová stavba** / **Nainstalovat bota**, vedle něj **Otevřít přehled** a malou ikonu **Otevřít v Discordu** s tooltipem; celá karta vede na přehled serveru a ovládací prvky klik nepropagují. Menu „⋯“ ani tlačítko „Zkontrolovat bota“ na kartě nejsou.
+- Nad seznamem je živé hledání podle názvu (bez ohledu na diakritiku a velikost písmen). Přibyl skeleton `loading.tsx` a chybový stav `error.tsx`.
+- „Zkontrolováno před…“ se přesunulo k tlačítku **Obnovit servery**; obnovení seznamu (`POST /api/guilds/refresh`) zároveň ověří přítomnost bota u všech spravovaných serverů a uloží `bot_present` + `bot_present_checked_at`.
+- Data: členové (přibližný počet z Discord API `with_counts=true`), kanály (bez kategorií), role (bez `@everyone`) a banner se načítají přes bota s In-memory cache 10 minut (selhání 60 s). Když bot na serveru není nebo Discord data nevrátí, zobrazí se „—“ místo vymyšlených čísel. Poslední stavba je nejnovější dokončený `apply_jobs` (`status = completed`) daného serveru.
+- Odstraněny progress bar, procenta i související kód (`server-progress.ts`, test, `getEnabledModuleCounts`) a nepoužité překlady (`menuOverview`, `moreActions`, `checkBot`, `checkingBot`, `checkFailed`, `guild.build`); místo gradientních tokenů `--progress-*` přibyly `--status-online/offline`, `--radius-tile` a `--highlight-strong` (`tailwind.config.ts`, `globals.css`).
+
+### Důležité soubory
+- `apps/web/app/dashboard/servers/page.tsx`, `loading.tsx`, `error.tsx`
+- `apps/web/components/dashboard/guild-card.tsx`, `servers-browser.tsx`, `refresh-guilds.tsx`
+- `apps/web/app/api/guilds/refresh/route.ts`, `route.test.ts`
+- `apps/web/lib/discord-guild-summary.ts`, `discord-guild-summary.test.ts`, `server-list.ts`, `server-list.test.ts`, `discord.ts`, `guilds.ts`
+- `apps/web/messages/cs.json`, `apps/web/messages/en.json`, `apps/web/tailwind.config.ts`, `apps/web/app/globals.css`, `DESIGN.md`
+
 ## Oprava Domů a AI nástrojů – 2026-12-21
 
 ### Opraveno

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { CREDIT_COSTS } from "@ohnivo/shared";
 import { SiteHeader } from "@/components/marketing/site-header";
@@ -8,6 +7,7 @@ import { PricingPlans } from "@/components/marketing/pricing-plans";
 import { PricingLedger } from "@/components/marketing/pricing-ledger";
 import { PricingFaq } from "@/components/marketing/pricing-faq";
 import { CtaBand, Section } from "@/components/marketing/ui";
+import { PixelButton } from "@/components/ui/pixel-button";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("marketing.pricingPage");
@@ -40,9 +40,9 @@ export default async function PricingPage() {
             <p className="mt-6 max-w-[36rem] text-[17px] leading-relaxed text-chalk-400">
               {t("heroSubtitle")}
             </p>
-            <Link href="/login" className="btn-hatch focus-ring mt-9">
+            <PixelButton href="/login" size="md" className="mt-9">
               {t("heroCta")}
-            </Link>
+            </PixelButton>
             <p className="mt-5 text-[13px] leading-relaxed text-chalk-500">
               {t("heroNote")}
             </p>

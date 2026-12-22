@@ -1,3 +1,4 @@
+import { collectLastBuildDates, type LastBuildRow } from "./server-list";
 import { getServiceClient } from "./supabase/service";
 import type { GuildRow } from "./types";
 
@@ -28,4 +29,23 @@ export async function getManagedGuilds(userId: string): Promise<GuildRow[]> {
 export async function getGuildById(guildId: string): Promise<GuildRow | null> {
   const { data } = await getServiceClient().from("guilds").select("*").eq("id", guildId).maybeSingle();
   return (data as GuildRow | null) ?? null;
+}
+
+/**
+ * Newest completed build per guild. Reads only apply_jobs; builds by any
+ * server manager count as the server's last build.
+ */
+export async function getLastBuildDates(
+  guildIds: string[],
+): Promise<Record<string, string>> {
+  if (guildIds.length === 0) return {};
+  const { data, error } = await getServiceClient()
+    .from("apply_jobs")
+    .select("guild_id, finished_at, updated_at")
+    .in("guild_id", guildIds)
+    .eq("status", "completed")
+    .order("finished_at", { ascending: false, nullsFirst: false })
+    .limit(500);
+  if (error) throw new Error(`Last build lookup failed: ${error.message}`);
+  return collectLastBuildDates((data ?? []) as LastBuildRow[]);
 }

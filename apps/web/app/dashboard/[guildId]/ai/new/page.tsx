@@ -7,7 +7,7 @@ import { assertGuildAccess } from "@/lib/guild-access";
 import { generationAccess, getGenerationUsage } from "@/lib/usage-limits";
 import { PromptForm } from "@/components/ai/prompt-form";
 import { Alert } from "@/components/ui/primitives";
-import { buttonClasses } from "@/components/ui/button";
+import { PixelButton } from "@/components/ui/pixel-button";
 
 export const dynamic = "force-dynamic";
 
@@ -37,9 +37,9 @@ export default async function NewBlueprintPage({ params }: { params: { guildId: 
       {quota.planRequired ? (
         <Alert variant="warning" title={t("planRequired")}>
           <p>{t("planRequiredBody")}</p>
-          <Link href="/dashboard/billing" className={buttonClasses("primary", "sm", "mt-3")}>
+          <PixelButton href="/dashboard/billing" size="sm" className="mt-3">
             {t("viewPlans")}
-          </Link>
+          </PixelButton>
         </Alert>
       ) : null}
 

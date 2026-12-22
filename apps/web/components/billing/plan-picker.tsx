@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { PLANS, PLAN_ORDER, type BillingInterval, type PlanId } from "@ohnivo/shared";
-import { buttonClasses } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 
@@ -142,21 +142,19 @@ export function PlanPicker({
                   </li>
                 ))}
               </ul>
-              <button
+              <Button
                 type="button"
+                variant={plan.recommended && !current ? "primary" : "secondary"}
+                size="sm"
                 onClick={() => checkout(planId)}
                 disabled={current || pending !== null || (planId !== "free" && !stripeReady)}
-                className={buttonClasses(
-                  plan.recommended && !current ? "primary" : "secondary",
-                  "sm",
-                  "mt-6 w-full",
-                )}
+                className="mt-6 w-full"
               >
                 {pending === planId ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                 ) : null}
                 {current ? t("current") : planId === "free" ? t("freeName") : t("choose")}
-              </button>
+              </Button>
             </div>
           );
         })}

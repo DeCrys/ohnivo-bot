@@ -7,10 +7,11 @@ import { assertGuildAccess } from "@/lib/guild-access";
 import { AppError } from "@/lib/errors";
 import { checkBotPresence, getBotInviteUrl } from "@/lib/discord";
 import { SetupChoice } from "@/components/dashboard/setup-choice";
+import { BotPresenceReturnRefresh } from "@/components/dashboard/bot-return-refresh";
 import { RoleHierarchyGuide } from "@/components/ai/role-hierarchy-guide";
 import { PageHeader } from "@/components/ui/page-header";
 import { Alert, Badge, Card } from "@/components/ui/primitives";
-import { buttonClasses } from "@/components/ui/button";
+import { PixelButton } from "@/components/ui/pixel-button";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,7 @@ export default async function SetupMethodPage({ params }: { params: { guildId: s
 
   return (
     <div>
+      <BotPresenceReturnRefresh guildId={access.guild.id} />
       <PageHeader
         index="02"
         label={t("nav.new")}
@@ -64,19 +66,25 @@ export default async function SetupMethodPage({ params }: { params: { guildId: s
                     </p>
                   </div>
                   {inviteUrl ? (
-                    <a
+                    <PixelButton
                       href={inviteUrl}
+                      color="var(--pixel-install)"
+                      size="lg"
                       target="_blank"
                       rel="noreferrer"
-                      className={buttonClasses("primary", "lg", "w-full sm:w-auto")}
+                      className="w-full sm:w-auto"
                     >
                       <Download className="h-4 w-4" aria-hidden="true" />
                       {setupT("installBot")}
-                    </a>
+                    </PixelButton>
                   ) : (
                     <Alert variant="danger">{setupT("installUnavailable")}</Alert>
                   )}
-                  <RoleHierarchyGuide guildId={access.guild.id} className="mt-4" />
+                  <RoleHierarchyGuide
+                    guildId={access.guild.id}
+                    variant="install"
+                    className="mt-4"
+                  />
                   <a
                     href={`/dashboard/new/${access.guild.id}`}
                     className="focus-ring inline-flex min-h-11 items-center rounded-control text-[13px] text-chalk-400 transition-colors hover:text-chalk motion-reduce:transition-none"

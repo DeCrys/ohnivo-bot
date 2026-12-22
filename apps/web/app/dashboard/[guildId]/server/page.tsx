@@ -4,7 +4,7 @@ import { requireUser } from "@/lib/auth/session";
 import { assertGuildAccess } from "@/lib/guild-access";
 import { getBotInviteUrl } from "@/lib/discord";
 import { Alert, Card } from "@/components/ui/primitives";
-import { buttonClasses } from "@/components/ui/button";
+import { PixelButton } from "@/components/ui/pixel-button";
 
 export const dynamic = "force-dynamic";
 
@@ -47,9 +47,16 @@ export default async function GuildServerPage({ params }: { params: { guildId: s
           ))}
         </ul>
         {invite ? (
-          <a href={invite} target="_blank" rel="noreferrer" className={buttonClasses("secondary", "sm", "mt-4")}>
+          <PixelButton
+            href={invite}
+            target="_blank"
+            rel="noreferrer"
+            color="var(--pixel-install)"
+            size="sm"
+            className="mt-4"
+          >
             {t("invite")}
-          </a>
+          </PixelButton>
         ) : null}
       </Card>
 

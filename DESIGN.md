@@ -48,17 +48,22 @@ inline in a component.
 | `--text-subtle` | `#8b8d93` | fine print, header cells |
 | `--accent` | `#8b5cf6` | primary button, active state, small icons only |
 | `--accent-soft` | `#a78bfa` | accent text on dark, tiny dots |
+| `--status-online` / `--status-offline` | `#34d399` / `#fbbf24` | bot status dots on server cards |
+| `--pixel-build` / `--pixel-install` | `#632BFD` / `#FD2B2B` | primary pixel buttons across the app (default violet; red for bot install/invite actions) |
 | `--radius-card` | `24px` | cards, panels, plan columns |
+| `--radius-tile` | `10px` | compact media cards such as the server list |
 | `--radius-inner` | `14px` | nested boxes, rows, inputs, alerts, menus |
 | `--radius-control` | `10px` | buttons |
 | `--radius-pill` | `999px` | badges, tags, toggles, pills |
 | `--highlight` | `inset 0 1px 0 rgba(255,255,255,0.04)` | top edge on every card |
+| `--highlight-strong` | `inset 0 1px 0 rgba(255,255,255,0.08)` | top edge strip on compact media cards |
 | `--shadow-soft` | `0 24px 60px -32px rgba(0,0,0,0.4)` | large soft depth only |
 
 Tailwind aliases: `void` → canvas/cards, `chalk` → text, `wire` → borders,
-`ink` → nested fills, `line` → editor separators, `spark` → accent. Radius
-utilities: `rounded-card`, `rounded-inner` (`rounded-panel`), `rounded-control`
-(`rounded-tick`), `rounded-pill`.
+`ink` → nested fills, `line` → editor separators, `spark` → accent,
+`pixel` → pixel button fills (`pixel-build`, `pixel-install`). Radius
+utilities: `rounded-card`, `rounded-tile`, `rounded-inner` (`rounded-panel`),
+`rounded-control` (`rounded-tick`), `rounded-pill`.
 
 ### Effects
 
@@ -115,9 +120,20 @@ Reuse before building. Never hand-roll a variant that already exists.
 
 - `components/ui/button.tsx` — `Button` / `buttonClasses`, variants
   `primary | secondary | ghost | danger | outline`, sizes `sm | md | lg`.
-  `primary` = `.btn-hatch` (violet gradient, 12px radius, 44px hit area),
+  `primary` = `.btn-pixel` (pixel grid surface, 12px radius, 44px hit area) on
+  every page and subpage; `Button` mounts the canvas effect for primary actions.
   `secondary` = `.btn-wire` (transparent, soft border), the rest are quiet text
   actions. 180ms transitions, subtle press feedback.
+- `components/ui/pixel-button.tsx` — `PixelButton` link action (sizes `sm | md | lg`,
+  default `sm` matching `buttonClasses("primary", "sm")`): color comes from the
+  `color` prop / CSS token (`var(--pixel-build)`, `var(--pixel-install)`); it is
+  the same `.btn-pixel` surface as primary `Button` and is used for links and
+  install/invite CTAs (red `--pixel-install`). `.btn-pixel` draws the quiet 4px
+  square grid, light top edge and colored glow; `PixelCanvas`
+  (`components/ui/pixel-canvas.tsx`) lights cells around the pointer (~34px
+  radius) with occasional random flicker and a click wave, kept subtle so white
+  text stays readable. No animation loop while idle; `prefers-reduced-motion`
+  stays static.
 - `components/ui/primitives.tsx` — `Card`, `SectionTitle`, `Badge`, `Alert`,
   `Spinner`, `EmptyState`. `Card` owns the 24px surface; `Badge` is a pill.
 - `components/ui/field.tsx` — `Label`, `Input`, `Textarea`, `FieldError`. Inputs
@@ -125,8 +141,9 @@ Reuse before building. Never hand-roll a variant that already exists.
 - `components/ui/page-header.tsx` — `PageHeader` with small label, statement,
   lead and right-aligned actions.
 - `globals.css` utilities: `.surface`, `.surface-muted`, `.panel`, `.tag`,
-  `.tag-accent`, `.tag-warn`, `.btn-hatch`, `.btn-wire`, `.index-row`,
-  `.menu-panel`, `.menu-item`, `.ledger-head`, `.ledger-row`, `.list-fade`,
+  `.tag-accent`, `.tag-warn`, `.btn-wire`, `.btn-pixel`, `.index-row`,
+  `.menu-panel`, `.menu-item`, `.ledger-head`, `.ledger-row`, `.server-card`,
+  `.server-art-frame`, `.server-art-fade`, `.server-art-zoom`, `.list-fade`,
   `.carousel-fade`, `.focus-ring`, `.gradient-text`.
 - `components/marketing/*`, `components/dashboard/*`, `components/ai/*`,
   `components/admin/*` and `components/brand/*` all consume those primitives.
@@ -137,6 +154,28 @@ Four plans are 24px cards with `--card-border`. The current/recommended plan
 gets a soft violet ring (`rgba(139,92,246,0.4)`) or a gentle glow — never a
 hard green/violet bar. "Nejčastější volba" is a small pill inside or above the
 card, not a framed label on its edge.
+
+### Server list
+
+`/dashboard/servers` renders each guild as a `.server-card` media tile (10px
+radius, stronger top highlight, hairline border) about 180px tall on desktop:
+artwork fills the 240px left panel edge to edge (full-width banner on phones)
+with `object-cover` (`object-position: 50% 20%`, keeping the top of the robot
+icon/antenna visible) — the server's Discord banner, otherwise its icon at
+`?size=512`, otherwise a gradient with the server's initial letter. The right
+quarter fades into the card through `.server-art-fade`. Hover lifts the border
+to `--card-border-hover` and zooms the artwork slightly via
+`.server-art-zoom` (hover-capable pointers only, disabled under
+`prefers-reduced-motion`).
+
+The right side holds the 18px server name, the bot status dot (`status.online` /
+`status.offline`), actions ("Nová stavba" in `--pixel-build` or "Nainstalovat
+bota" in `--pixel-install` as `PixelButton`, plus secondary "Otevřít přehled"),
+a small icon link with tooltip for opening the server in Discord, and a stat row
+of icon + bold white label + muted value (members, channels, roles, last build).
+Servers without the bot show a short hint in place of stats. Unknown Discord
+numbers render as an em dash; the whole card opens the server overview through
+a stretched link under the actions.
 
 ### Navigation and history
 

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Sparkles } from "lucide-react";
-import { Button, buttonClasses } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { PixelButton } from "@/components/ui/pixel-button";
 import { Alert } from "@/components/ui/primitives";
 import { Textarea } from "@/components/ui/field";
 import type { GenerationAccess } from "@/lib/usage-limits";
@@ -93,9 +93,9 @@ export function PromptForm({ guildId, quota, demo, mode = "create" }: PromptForm
       {!quota.allowed && !quota.planRequired ? (
         <Alert variant="warning" title={t("quotaRequired")}>
           <p>{t("quotaRequiredBody", { used: quota.used, limit: quota.limit })}</p>
-          <Link href="/dashboard/billing" className={buttonClasses("primary", "sm", "mt-3")}>
+          <PixelButton href="/dashboard/billing" size="sm" className="mt-3">
             {t("viewPlans")}
-          </Link>
+          </PixelButton>
         </Alert>
       ) : null}
 

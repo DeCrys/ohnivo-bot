@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft, Layers, ShieldCheck, Sparkles } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { buttonClasses } from "@/components/ui/button";
+import { PixelButton } from "@/components/ui/pixel-button";
 import { getSession } from "@/lib/auth/session";
 
 function safeNext(value: string | undefined): string {
@@ -77,15 +77,16 @@ export default async function LoginPage({
                 </p>
               ) : null}
 
-              <a
+              <PixelButton
                 href={`/api/auth/login?next=${encodeURIComponent(next)}`}
-                className={buttonClasses("primary", "lg", "mt-8 w-full text-[15px] sm:max-w-[22rem]")}
+                size="lg"
+                className="mt-8 w-full text-[15px] sm:max-w-[22rem]"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
                   <path d="M20.317 4.369A19.79 19.79 0 0 0 15.885 3c-.2.36-.43.84-.59 1.22a18.27 18.27 0 0 0-5.59 0A12.6 12.6 0 0 0 9.1 3a19.74 19.74 0 0 0-4.43 1.37C1.86 8.36 1.2 12.25 1.53 16.09a19.9 19.9 0 0 0 5.43 2.75c.44-.6.83-1.24 1.16-1.91a12.9 12.9 0 0 1-1.83-.88c.15-.11.3-.23.45-.35a14.2 14.2 0 0 0 12.1 0c.15.12.3.24.45.35-.58.35-1.2.64-1.84.88.34.67.73 1.31 1.17 1.91a19.86 19.86 0 0 0 5.43-2.75c.4-4.45-.66-8.3-2.74-11.72ZM8.55 13.78c-1.07 0-1.95-.98-1.95-2.18 0-1.2.86-2.18 1.95-2.18 1.1 0 1.97.99 1.95 2.18 0 1.2-.86 2.18-1.95 2.18Zm6.9 0c-1.07 0-1.95-.98-1.95-2.18 0-1.2.86-2.18 1.95-2.18 1.1 0 1.97.99 1.95 2.18 0 1.2-.85 2.18-1.95 2.18Z" />
                 </svg>
                 {t("discord")}
-              </a>
+              </PixelButton>
 
               <div className="mt-7 max-w-[32rem] border-t border-white/[0.06] pt-4">
                 <p className="text-pretty text-[13px] leading-[1.65] text-chalk-400">

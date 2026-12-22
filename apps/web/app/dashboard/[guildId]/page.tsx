@@ -13,7 +13,7 @@ import { getBotInviteUrl } from "@/lib/discord";
 import { getServiceClient } from "@/lib/supabase/service";
 import type { ApplyJobRow, BlueprintRow } from "@/lib/types";
 import { Alert, Badge } from "@/components/ui/primitives";
-import { buttonClasses } from "@/components/ui/button";
+import { PixelButton } from "@/components/ui/pixel-button";
 import { formatDateTime } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -83,9 +83,15 @@ export default async function GuildHomePage({ params }: { params: { guildId: str
             <span>
               {t("notInstalled")}. {tg("botPermissions")}: Manage Channels, Manage Roles, Send Messages.
             </span>
-            <a href={invite} target="_blank" rel="noreferrer" className={buttonClasses("primary", "sm")}>
+            <PixelButton
+              href={invite}
+              target="_blank"
+              rel="noreferrer"
+              color="var(--pixel-install)"
+              size="sm"
+            >
               {t("install")} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            </PixelButton>
           </div>
         </Alert>
       ) : null}

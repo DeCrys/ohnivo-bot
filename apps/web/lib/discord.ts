@@ -165,6 +165,16 @@ export function guildIconUrl(guildId: string, icon: string | null, size = 128): 
   return `https://cdn.discordapp.com/icons/${guildId}/${icon}.${extension}?size=${size}`;
 }
 
+export function guildBannerUrl(
+  guildId: string,
+  banner: string | null,
+  size = 512,
+): string | null {
+  if (!banner) return null;
+  const extension = banner.startsWith("a_") ? "gif" : "png";
+  return `https://cdn.discordapp.com/banners/${guildId}/${banner}.${extension}?size=${size}`;
+}
+
 export function getBotInviteUrl(guildId?: string): string | null {
   if (!env.DISCORD_CLIENT_ID) return null;
   return buildBotInviteUrl(env.DISCORD_CLIENT_ID, guildId);

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { PLANS, type BillingInterval, type PlanId } from "@ohnivo/shared";
 import { ArrowRight, Section } from "@/components/marketing/ui";
+import { PixelButton } from "@/components/ui/pixel-button";
 import { cn } from "@/lib/utils";
 
 const PAID_PLANS: PlanId[] = ["starter", "premium", "pro"];
@@ -153,15 +154,22 @@ export function PricingPlans() {
                 ))}
               </ul>
 
-              <Link
-                href={billingHref(planId, interval)}
-                className={cn(
-                  "focus-ring mt-8 inline-flex h-12 items-center justify-center",
-                  featured ? "btn-hatch" : "btn-wire w-full",
-                )}
-              >
-                {t("choose")}
-              </Link>
+              {featured ? (
+                <PixelButton
+                  href={billingHref(planId, interval)}
+                  size="lg"
+                  className="mt-8 w-full"
+                >
+                  {t("choose")}
+                </PixelButton>
+              ) : (
+                <Link
+                  href={billingHref(planId, interval)}
+                  className="btn-wire focus-ring mt-8 h-12 w-full"
+                >
+                  {t("choose")}
+                </Link>
+              )}
             </div>
           );
         })}

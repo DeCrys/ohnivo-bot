@@ -150,17 +150,25 @@ pre {
   --accent-rgb: 139 92 246;
   --accent-soft: #a78bfa;
 
+  --status-online: #34d399;
+  --status-offline: #fbbf24;
+
+  --pixel-build: #632bfd;
+  --pixel-install: #fd2b2b;
+
   --card-border: rgba(255, 255, 255, 0.06);
   --card-border-hover: rgba(255, 255, 255, 0.1);
   --inner-bg: rgba(255, 255, 255, 0.03);
   --inner-border: rgba(255, 255, 255, 0.05);
 
   --radius-card: 24px;
+  --radius-tile: 10px;
   --radius-inner: 14px;
   --radius-control: 12px;
   --radius-pill: 999px;
 
   --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --highlight-strong: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   --shadow-soft: 0 24px 60px -32px rgba(0, 0, 0, 0.4);
   --fade-bottom: linear-gradient(to bottom, #000 60%, transparent);
   --fade-sides: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
@@ -258,6 +266,65 @@ body {
     border: 1px solid var(--inner-border);
     border-radius: var(--radius-inner);
     box-shadow: var(--highlight);
+  }
+
+  /* Server list media card: compact tile surface, artwork on the left. */
+  .server-card {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.03), transparent), var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-tile);
+    box-shadow: var(--highlight-strong), var(--shadow-soft);
+    transition: border-color 180ms ease-out;
+  }
+
+  .server-card:hover {
+    border-color: var(--card-border-hover);
+  }
+
+  .server-art-frame {
+    border-radius: calc(var(--radius-tile) - 1px) calc(var(--radius-tile) - 1px) 0 0;
+  }
+
+  .server-art-fade {
+    -webkit-mask-image: linear-gradient(to bottom, #000 48%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 48%, transparent 100%);
+  }
+
+  .server-art-zoom {
+    transition: transform 320ms var(--ease-out-strong);
+    will-change: transform;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .server-card:hover .server-art-zoom {
+      transform: scale(1.04);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .server-art-frame {
+      border-radius: calc(var(--radius-tile) - 1px) 0 0 calc(var(--radius-tile) - 1px);
+    }
+
+    .server-art-fade {
+      -webkit-mask-image: linear-gradient(to right, #000 46%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 46%, transparent 100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .server-card,
+    .server-art-zoom {
+      transition: none;
+    }
+
+    .server-art-zoom {
+      will-change: auto;
+    }
+
+    .server-card:hover .server-art-zoom {
+      transform: none;
+    }
   }
 
   /* Quiet rows inside a card: soft fill, hairline border, inner radius. */
@@ -389,38 +456,6 @@ body {
   }
 
   /* --- controls --------------------------------------------------------- */
-  .btn-hatch {
-    @apply inline-flex items-center justify-center gap-2 rounded-control px-5 font-sans text-[14px] font-medium leading-none;
-    min-height: 44px;
-    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
-    color: #fff;
-    box-shadow: var(--highlight);
-    transition: filter 180ms ease-out, box-shadow 180ms ease-out, transform 180ms ease-out;
-  }
-
-  .btn-hatch::before {
-    content: none;
-  }
-
-  .btn-hatch:hover {
-    filter: brightness(1.12);
-    box-shadow: var(--highlight), 0 10px 30px -16px rgba(139, 92, 246, 0.45);
-  }
-
-  .btn-hatch:active {
-    transform: scale(0.98);
-  }
-
-  .btn-hatch:disabled,
-  .btn-hatch[aria-disabled="true"] {
-    @apply cursor-not-allowed;
-    background: var(--card-3);
-    color: var(--text-subtle);
-    box-shadow: none;
-    filter: none;
-    transform: none;
-  }
-
   .btn-wire {
     @apply inline-flex items-center justify-center gap-2 rounded-control px-4 font-sans text-[14px] font-medium leading-none;
     min-height: 44px;
@@ -438,6 +473,51 @@ body {
 
   .btn-wire:active {
     transform: scale(0.98);
+  }
+
+  /* Pixel action button: quiet square grid at rest, top highlight and a soft
+   * colored glow; the canvas overlay in pixel-button.tsx adds cursor light. */
+  .btn-pixel {
+    --pixel-color: var(--pixel-build);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 44px;
+    background-color: var(--pixel-color);
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='4'%20height='4'%3E%3Crect%20width='3'%20height='3'%20fill='%23fff'%20fill-opacity='0.09'/%3E%3C/svg%3E");
+    background-size: 4px 4px;
+    color: #fff;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.16),
+      0 6px 18px -6px color-mix(in srgb, var(--pixel-color) 66%, transparent),
+      0 2px 8px -2px color-mix(in srgb, var(--pixel-color) 42%, transparent);
+    transition: box-shadow 180ms ease-out, transform 180ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-pixel:hover {
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.16),
+        0 9px 24px -6px color-mix(in srgb, var(--pixel-color) 78%, transparent),
+        0 3px 10px -2px color-mix(in srgb, var(--pixel-color) 52%, transparent);
+    }
+  }
+
+  .btn-pixel:active {
+    transform: scale(0.98);
+  }
+
+  .btn-pixel:disabled,
+  .btn-pixel[aria-disabled="true"] {
+    @apply cursor-not-allowed;
+    background-color: var(--card-3);
+    background-image: none;
+    color: var(--text-subtle);
+    box-shadow: none;
+    transition: none;
+    transform: none;
   }
 
   .index-row {
@@ -523,13 +603,13 @@ body {
   .ledger-row,
   .menu-item,
   .surface,
-  .btn-hatch,
-  .btn-wire {
+  .btn-wire,
+  .btn-pixel {
     transition: none;
   }
 
-  .btn-hatch:active,
-  .btn-wire:active {
+  .btn-wire:active,
+  .btn-pixel:active {
     transform: none;
   }
 }
@@ -799,35 +879,6 @@ body {
   }
 }
 
-/* Primary button sheen sweep on hover. */
-.btn-hatch {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-hatch::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    110deg,
-    transparent 25%,
-    rgba(255, 255, 255, 0.22) 50%,
-    transparent 75%
-  );
-  transform: translateX(-120%);
-  transition: transform 650ms var(--ease-out-strong);
-}
-
-.btn-hatch:hover::after {
-  transform: translateX(120%);
-}
-
-.btn-hatch:disabled::after {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-enter,
   .hero-rise {
@@ -862,10 +913,6 @@ body {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-
-  .btn-hatch::after {
-    display: none;
   }
 }
 
