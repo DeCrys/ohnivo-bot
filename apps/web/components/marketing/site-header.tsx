@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Logo } from "@/components/brand/logo";
-import { LocaleSwitcher } from "@/components/dashboard/locale-switcher";
+import { SiteNavbar } from "@/components/marketing/site-navbar";
 
 const LINKS = [
   { href: "/#how-it-works", key: "how" },
@@ -15,49 +13,15 @@ export async function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40">
-        <div className="frame border-b border-wire bg-void/85 backdrop-blur-md">
-          <div className="pad flex h-16 items-center justify-between gap-6">
-            <Logo />
-
-            <nav className="hidden items-center gap-8 lg:flex">
-              {LINKS.map((link) => (
-                <Link
-                  key={link.key}
-                  href={link.href}
-                  className="focus-ring inline-flex min-h-[40px] items-center rounded-pill px-1 text-[14px] text-chalk-300 transition-colors hover:text-white motion-reduce:transition-none"
-                >
-                  <span className="link-rule py-1">{t(link.key)}</span>
-                </Link>
-              ))}
-            </nav>
-
-            <div className="flex items-center gap-2 sm:gap-4">
-              <LocaleSwitcher current={locale as "cs" | "en"} compact />
-              <Link href="/login" className="btn-wire focus-ring whitespace-nowrap">
-                {t("dashboard")}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <div className="frame">
-        <nav
-          aria-label={t("sections")}
-          className="carousel-fade pad flex items-center gap-2 overflow-x-auto py-3 lg:hidden"
-        >
-          {LINKS.map((link) => (
-            <Link
-              key={link.key}
-              href={link.href}
-              className="focus-ring inline-flex min-h-[40px] shrink-0 items-center rounded-pill border border-wire px-3.5 text-[13px] text-chalk-2 transition-colors hover:bg-white/[0.04] hover:text-white motion-reduce:transition-none"
-            >
-              {t(link.key)}
-            </Link>
-          ))}
-        </nav>
-      </div>
+      <SiteNavbar
+        links={LINKS.map((link) => ({ href: link.href, label: t(link.key) }))}
+        label={t("sections")}
+        locale={locale as "cs" | "en"}
+        dashboardLabel={t("dashboard")}
+        openLabel={t("openMenu")}
+        closeLabel={t("closeMenu")}
+      />
+      <div className="h-16" aria-hidden="true" />
     </>
   );
 }

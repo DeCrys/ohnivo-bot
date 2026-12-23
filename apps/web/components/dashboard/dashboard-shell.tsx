@@ -41,7 +41,7 @@ export function DashboardShell({
         {topbar}
         <main
           className={cn(
-            "min-h-[calc(100vh-4rem)] pb-20 lg:min-h-[calc(100vh-6.25rem)]",
+            "min-h-[calc(100vh-4rem)] pb-20 pt-16 lg:min-h-[calc(100vh-6.25rem)]",
             !fullPage && "frame bg-transparent",
           )}
         >

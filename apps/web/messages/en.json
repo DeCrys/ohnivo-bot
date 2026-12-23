@@ -53,7 +53,9 @@
       "faq": "FAQ",
       "login": "Sign in",
       "dashboard": "Open dashboard",
-      "sections": "Page sections"
+      "sections": "Page sections",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
     },
     "hero": {
       "badge": "AI builder for Discord communities",
@@ -470,7 +472,9 @@
       "servers": "Servers",
       "new": "New build",
       "billing": "Credits",
-      "sections": "Panel sections"
+      "sections": "Panel sections",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
     },
     "guild": {
       "overview": "Server overview",

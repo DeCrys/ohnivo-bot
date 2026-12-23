@@ -1,5 +1,31 @@
 # Changelog
 
+## Plovoucí navigace i na marketingu – 2026-12-23
+
+### Změněno
+- `SiteHeader` (`apps/web/components/marketing/site-header.tsx`) nově používá stejnou plovoucí pill navigaci jako dashboard (`apps/web/components/marketing/site-navbar.tsx` + `apps/web/components/ui/resizable-navbar.tsx`). Platí pro úvodní stránku, ceník i právní stránky.
+- Odkazy **Jak to funguje / Ceník / Časté otázky** jsou vycentrované s hover pillem, vpravo zůstal přepínač jazyka a tlačítko **Otevřít panel**. Na mobilu kompaktní hlavička s dropdown menu (odkazy, jazyk, tlačítko). Pod navigací je `h-16` spacer, aby obsah stránek začínal stejně jako dřív.
+- Navigace je nahoře přes celou šířku viewportu (bez `max-w` limitu, rohy do hrany) a po odscrollování > 100 px se plynule zmenší na vycentrovaný pill (68 % šířky, max 1120 px); na mobilu 100 % → 90 %. Týká se dashboardu i marketingu.
+- Dropdowny v navigaci (`TopbarClient`: notifikace a uživatelské menu) se nově zavřou kliknutím kamkoliv jinam, klávesou Escape, navigací na jinou stránku a při otevření druhého dropdownu se první sám zavře.
+- Překlady `marketing.nav.openMenu` / `closeMenu` doplněny do `cs.json` a `en.json`, `DESIGN.md` aktualizován.
+
+### Důležité soubory
+- `apps/web/components/marketing/site-navbar.tsx`, `apps/web/components/marketing/site-header.tsx`
+- `apps/web/components/dashboard/topbar-client.tsx`
+- `apps/web/messages/cs.json`, `apps/web/messages/en.json`, `DESIGN.md`
+
+## Plovoucí dashboard navigace podle ValleyCube – 2026-12-23
+
+### Změněno
+- Dashboard topbar (`apps/web/components/dashboard/topbar.tsx`) nově používá plovoucí pill navigaci z projektu ValleyCube (`apps/web/components/ui/resizable-navbar.tsx` + `apps/web/components/dashboard/dashboard-navbar.tsx`). Nahoře je přes celou šířku, po odscrollování > 100 px se plynule zmenší na vycentrovaný pill se `shadow-nav`, jemným okrajem, blur pozadím a posunem dolů.
+- Odkazy Servery / Kredity jsou vycentrované, s fialovým hover pillem (`layoutId`) a jemným obrysem aktivní stránky. Locale switcher, notifikace a uživatelské menu zůstaly zachované; na mobilu je kompaktní hlavička s dropdown menu (odkazy + jazyk) a překládanými `aria-label` (`dashboard.nav.openMenu` / `closeMenu`).
+- Přidána závislost `framer-motion` (`apps/web/package.json`), token `shadow-nav` (`apps/web/tailwind.config.ts`), horní odsazení `main` v `DashboardShell` kvůli fixní navigaci a odstraněna nepoužívaná `section-nav.tsx`. `DESIGN.md` aktualizován.
+
+### Důležité soubory
+- `apps/web/components/ui/resizable-navbar.tsx`, `apps/web/components/dashboard/dashboard-navbar.tsx`
+- `apps/web/components/dashboard/topbar.tsx`, `apps/web/components/dashboard/dashboard-shell.tsx`
+- `apps/web/messages/cs.json`, `apps/web/messages/en.json`, `apps/web/tailwind.config.ts`, `DESIGN.md`
+
 ## Zkušební ParticleRays pozadí v dashboardu – 2026-12-23
 
 ### Změněno

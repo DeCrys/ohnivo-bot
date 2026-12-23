@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Bell, ChevronDown, Coins, LogOut, ShieldCheck, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -32,8 +32,42 @@ export function TopbarClient({
   const t = useTranslations("dashboard");
   const tc = useTranslations("common");
   const router = useRouter();
+  const pathname = usePathname();
   const [pending, startTransition] = useTransition();
   const [localUnread, setLocalUnread] = useState(unread);
+  const notificationsRef = useRef<HTMLDetailsElement>(null);
+  const userRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    function closeAll() {
+      notificationsRef.current?.removeAttribute("open");
+      userRef.current?.removeAttribute("open");
+    }
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (notificationsRef.current?.open && !notificationsRef.current.contains(target)) {
+        notificationsRef.current.removeAttribute("open");
+      }
+      if (userRef.current?.open && !userRef.current.contains(target)) {
+        userRef.current.removeAttribute("open");
+      }
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") closeAll();
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    notificationsRef.current?.removeAttribute("open");
+    userRef.current?.removeAttribute("open");
+  }, [pathname]);
 
   function markAllRead() {
     startTransition(async () => {
@@ -46,7 +80,13 @@ export function TopbarClient({
   return (
     <div className="flex items-center gap-2 sm:gap-3">
       <div className="relative">
-        <details className="group">
+        <details
+          ref={notificationsRef}
+          className="group"
+          onToggle={(event) => {
+            if (event.currentTarget.open) userRef.current?.removeAttribute("open");
+          }}
+        >
           <summary
             className="focus-ring flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-pill border border-wire text-chalk-400 transition-colors hover:bg-white/[0.04] hover:text-chalk motion-reduce:transition-none"
             aria-label={t("notifications")}
@@ -107,7 +147,13 @@ export function TopbarClient({
       </div>
 
       <div className="relative">
-        <details className="group">
+        <details
+          ref={userRef}
+          className="group"
+          onToggle={(event) => {
+            if (event.currentTarget.open) notificationsRef.current?.removeAttribute("open");
+          }}
+        >
           <summary className="focus-ring flex cursor-pointer list-none items-center gap-2 rounded-pill border border-wire py-1 pl-1 pr-2 transition-colors hover:bg-white/[0.04] motion-reduce:transition-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={user.avatar} alt="" className="h-7 w-7 rounded-pill" />

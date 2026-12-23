@@ -185,7 +185,17 @@ a stretched link under the actions.
 
 ### Navigation and history
 
-Top bars are borderless, muted text only; server/navigation actions are pills
+The dashboard and marketing top bars share the floating pill navbar
+(`components/ui/resizable-navbar.tsx`, used by
+`components/dashboard/dashboard-navbar.tsx` and
+`components/marketing/site-navbar.tsx`) ported from the ValleyCube project:
+full-width at rest (edge to edge, no max-width), shrinking to a centered pill
+(68% width, max 1120px) with `shadow-nav`, a hairline border and blurred `--card`
+fill after 100px of scroll (spring `stiffness: 200, damping: 50`; instant under
+reduced motion). Nav links sit centered with a violet
+`spark-500` hover pill (`layoutId`) and a quiet accent outline for the active
+route. On mobile the same bar collapses into a compact header with a dropdown
+menu holding the links and locale switcher. Server/navigation actions stay pills
 with a soft border. Credit history is a plain list: grey sentence-case headers,
 `--inner-border` row separators, no inner grids.
 
@@ -194,6 +204,8 @@ with a soft border. Credit history is a plain list: grey sentence-case headers,
 - 150-200ms colour/filter feedback on interactive elements. No ambient loops
   except the existing diagram twinkle, role-drag demo, skeleton shimmer and the
   trial ParticleRays dashboard backdrop.
+- The dashboard navbar uses a spring (`stiffness: 200, damping: 50`) for its
+  scroll shrink and hover pill; it becomes instant under reduced motion.
 - Only `transform` and `opacity` animate for movement; never `transition: all`.
 - `prefers-reduced-motion: reduce` must cover every animation and transition
   (freeze or hide, never remove meaning). Overlay scrolls use

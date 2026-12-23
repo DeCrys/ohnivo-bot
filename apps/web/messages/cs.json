@@ -53,7 +53,9 @@
       "faq": "Časté otázky",
       "login": "Přihlásit se",
       "dashboard": "Otevřít panel",
-      "sections": "Sekce stránky"
+      "sections": "Sekce stránky",
+      "openMenu": "Otevřít menu",
+      "closeMenu": "Zavřít menu"
     },
     "hero": {
       "badge": "AI stavitel Discord komunit",
@@ -470,7 +472,9 @@
       "servers": "Servery",
       "new": "Nová stavba",
       "billing": "Kredity",
-      "sections": "Sekce panelu"
+      "sections": "Sekce panelu",
+      "openMenu": "Otevřít menu",
+      "closeMenu": "Zavřít menu"
     },
     "guild": {
       "overview": "Přehled serveru",
