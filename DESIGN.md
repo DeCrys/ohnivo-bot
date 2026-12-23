@@ -98,6 +98,12 @@ normal case. Sentence case everywhere in UI copy.
 ## Layout
 
 - `.blueprint` / `.app-surface` = the flat `--bg` canvas.
+- Dashboard routes (`DashboardShell`) layer a decorative `ParticleRays` WebGL
+  backdrop (`components/ui/particle-rays.tsx`) fixed behind the content. Trial
+  styling: violet `#8b5cf6` rays with `#ff9270` particles, 8000 particles,
+  60% opacity and a bottom fade; `pointer-events: none`, paused off-screen or
+  when the tab is hidden, and a single static frame under
+  `prefers-reduced-motion`.
 - `.frame` = a centered `max-w-[1280px]` column, no side borders; full-bleed on
   phones.
 - Content-heavy guild subpages (for example the module detail
@@ -185,8 +191,9 @@ with a soft border. Credit history is a plain list: grey sentence-case headers,
 
 ## Motion
 
-- 150–200ms colour/filter feedback on interactive elements. No ambient loops
-  except the existing diagram twinkle, role-drag demo and skeleton shimmer.
+- 150-200ms colour/filter feedback on interactive elements. No ambient loops
+  except the existing diagram twinkle, role-drag demo, skeleton shimmer and the
+  trial ParticleRays dashboard backdrop.
 - Only `transform` and `opacity` animate for movement; never `transition: all`.
 - `prefers-reduced-motion: reduce` must cover every animation and transition
   (freeze or hide, never remove meaning). Overlay scrolls use

@@ -1,41 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Blocks, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PixelButton } from "@/components/ui/pixel-button";
 import { Alert, Badge, Card } from "@/components/ui/primitives";
+import { useManualDraft } from "./use-manual-draft";
 
 export function SetupChoice({ guildId }: { guildId: string }) {
   const t = useTranslations("dashboard.setup");
-  const router = useRouter();
-  const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function startManual() {
-    if (pending) return;
-    setPending(true);
-    setError(null);
-    try {
-      const response = await fetch("/api/blueprints", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guildId }),
-      });
-      const data = (await response.json()) as { blueprintId?: string };
-      if (!response.ok || !data.blueprintId) {
-        setError(t("createFailed"));
-        setPending(false);
-        return;
-      }
-      router.push(`/dashboard/${guildId}/ai/${data.blueprintId}`);
-    } catch {
-      setError(t("createFailed"));
-      setPending(false);
-    }
-  }
+  const { start: startManual, pending, failed } = useManualDraft(guildId);
 
   return (
     <div className="space-y-5">
@@ -84,7 +58,7 @@ export function SetupChoice({ guildId }: { guildId: string }) {
         </Card>
       </div>
 
-      {error ? <Alert variant="danger">{error}</Alert> : null}
+      {failed ? <Alert variant="danger">{t("createFailed")}</Alert> : null}
       <p className="text-[13px] leading-relaxed text-chalk-500">{t("note")}</p>
     </div>
   );

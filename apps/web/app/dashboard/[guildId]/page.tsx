@@ -14,6 +14,7 @@ import { getServiceClient } from "@/lib/supabase/service";
 import type { ApplyJobRow, BlueprintRow } from "@/lib/types";
 import { Alert, Badge } from "@/components/ui/primitives";
 import { PixelButton } from "@/components/ui/pixel-button";
+import { ManualDraftToolCard } from "@/components/dashboard/manual-draft-tool-card";
 import { formatDateTime } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -57,6 +58,7 @@ export default async function GuildHomePage({ params }: { params: { guildId: str
       title: t("setup.aiTitle"),
       body: t("setup.aiBody"),
       href: `/dashboard/${access.guild.id}/ai/new`,
+      manual: false,
       enabled: true,
     },
     {
@@ -64,6 +66,7 @@ export default async function GuildHomePage({ params }: { params: { guildId: str
       title: t("setup.manualTitle"),
       body: t("setup.manualBody"),
       href: `/dashboard/new/${access.guild.id}`,
+      manual: true,
       enabled: true,
     },
     {
@@ -71,6 +74,7 @@ export default async function GuildHomePage({ params }: { params: { guildId: str
       title: tg("graphics"),
       body: tg("aiBody"),
       href: `/dashboard/${access.guild.id}/ai/creative`,
+      manual: false,
       enabled: true,
     },
   ];
@@ -158,14 +162,27 @@ export default async function GuildHomePage({ params }: { params: { guildId: str
                 </p>
               </div>
             );
-            return tool.enabled ? (
+            if (!tool.enabled) {
+              return (
+                <div key={tool.title} className="h-full">
+                  {inner}
+                </div>
+              );
+            }
+            if (tool.manual) {
+              return (
+                <ManualDraftToolCard
+                  key={tool.title}
+                  guildId={access.guild.id}
+                  title={tool.title}
+                  body={tool.body}
+                />
+              );
+            }
+            return (
               <Link key={tool.title} href={tool.href} className="block h-full">
                 {inner}
               </Link>
-            ) : (
-              <div key={tool.title} className="h-full">
-                {inner}
-              </div>
             );
           })}
         </div>

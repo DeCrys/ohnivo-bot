@@ -1,5 +1,29 @@
 # Changelog
 
+## Zkušební ParticleRays pozadí v dashboardu – 2026-12-23
+
+### Změněno
+- Do `DashboardShell` (`/dashboard/**` včetně všech podstránek a full-page režimu) je jako dekorativní fixní vrstva za obsahem přidána komponenta `ParticleRays` z React Bits (`apps/web/components/ui/particle-rays.tsx` + `particle-rays.css`, převedená do TypeScriptu). Vrstva má `pointer-events: none`, `aria-hidden`, 60% opacity a spodní fade do průhledna; obsah dashboardu je nad ní v `relative z-10`.
+- `main.frame` v dashboardu dostal `bg-transparent`, protože jeho výchozí neprůhledné `bg-void` překrývalo paprsky v prostředním sloupci.
+- Zkušební nastavení: fialové paprsky `#8b5cf6` (brand accent), oranžové částice `#ff9270`, 8000 částic, `sparkle: 1`, `rippleStrength: 0.7`. Komponenta se pozastaví, když není vidět nebo je tab skrytý, a při `prefers-reduced-motion` vykreslí jen statický snímek.
+- `DESIGN.md` doplněn o popis této zkušební vrstvy. Ověřeno v prohlížeči (WebGL shader bez chyb, canvas se vykresluje) a izolovaným produkčním buildem.
+
+### Důležité soubory
+- `apps/web/components/ui/particle-rays.tsx`, `apps/web/components/ui/particle-rays.css`
+- `apps/web/components/dashboard/dashboard-shell.tsx`, `DESIGN.md`
+
+## Karta „Postavit bez AI zdarma“ zakládá prázdný návrh – 2026-12-23
+
+### Opraveno
+- Kliknutí na kartu **Postavit bez AI zdarma** v přehledu serveru (`/dashboard/[guildId]`) už nepřesměrovává na `/dashboard/new/[guildId]` (výběr metody), ale rovnou založí prázdný blueprint přes `POST /api/blueprints` a otevře editor `/dashboard/[guildId]/ai/[blueprintId]` – stejně jako tlačítko **Vytvořit návrh** v `SetupChoice`.
+- Logika vytvoření prázdného návrhu je sdílená: `createManualDraft` / `blueprintEditorHref` v `apps/web/lib/manual-draft.ts`, hook `useManualDraft` a klientská karta `ManualDraftToolCard`. Během vytváření zobrazuje stav „Vytvářím…“, při chybě hlášku `dashboard.setup.createFailed`.
+- `SetupChoice` používá stejný hook, takže se obě cesty nemůžou rozejít. Přibyl test `apps/web/lib/manual-draft.test.ts` (úspěch, odmítnutí API, síťová chyba, cesta do editoru).
+
+### Důležité soubory
+- `apps/web/lib/manual-draft.ts`, `apps/web/lib/manual-draft.test.ts`
+- `apps/web/components/dashboard/use-manual-draft.ts`, `apps/web/components/dashboard/manual-draft-tool-card.tsx`
+- `apps/web/components/dashboard/setup-choice.tsx`, `apps/web/app/dashboard/[guildId]/page.tsx`
+
 ## Pixelová primární tlačítka na všech stránkách – 2026-12-22
 
 ### Změněno
