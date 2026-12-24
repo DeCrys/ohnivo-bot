@@ -154,6 +154,20 @@ Reuse before building. Never hand-roll a variant that already exists.
 - `components/marketing/*`, `components/dashboard/*`, `components/ai/*`,
   `components/admin/*` and `components/brand/*` all consume those primitives.
 
+### Guild overview
+
+`/dashboard/[guildId]` opens with a single `.surface` hero card: the server
+icon, the server name as the page `h1`, a short status line and three
+`surface-muted` metric tiles (plan, credits with a `Dobít` / `Top up` link to
+billing, bot status badge). `GuildPageHeader` renders nothing on this route so
+the name is not repeated. Below it the 2/3 + 1/3 split puts the AI tools
+section (two cards: the accent-outlined, `Doporučeno` AI build with a
+`PixelButton`, and the free manual draft whose action is a secondary `Button`)
+plus the recent proposals list on the left, and the build history card
+(latest build with a progress bar, retry link on failures, older jobs below)
+above the modules card on the right. No invented metrics or duplicate graphics
+tool: the graphics studio stays only under AI tools.
+
 ### Billing
 
 Four plans are 24px cards with `--card-border`. The current/recommended plan

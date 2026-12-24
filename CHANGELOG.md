@@ -1,5 +1,17 @@
 # Changelog
 
+## Přehled serveru v novém rozvržení – 2026-12-24
+
+### Změněno
+- `/dashboard/[guildId]` (`apps/web/app/dashboard/[guildId]/page.tsx`) nově začíná hero kartou se serverem (ikona, název jako `h1`, stav) a třemi dlaždicemi metrik: plán s datem obnovy, kredity s odkazem **Dobít** a stav bota. `GuildPageHeader` se na této route nevykresluje, aby se název neopakoval.
+- Pod hero kartou je asymetrický 2/3 + 1/3 layout: vlevo sekce AI nástrojů s **doporučenou** kartou stavby s AI (`PixelButton`) a kartou **Postavit bez AI zdarma** (sekundární tlačítko, stejný `ManualDraftToolCard`) a seznam posledních návrhů; vpravo karta **Stavba a historie** (poslední stavba s progress barem, odkazy na detail a Zkusit znovu při selhání, starší stavby) a karta modulů s počtem aktivních modulů. Karta **Grafika serveru** v přehledu zůstat nemá, protože je jen v sekci AI nástrojů.
+- Do `dashboard.guild` přibyly překlady (`toolsHeading`, `toolsLead`, `recommended`, `archived`, `topUp`, `buildHistory`, `latestBuild`, `progressLabel`, `manageModules`, `activeModules`, `botPermissionsList`), včetně plurálů pro aktivní moduly a odstranění natvrdo psaného seznamu oprávnění v upozornění na chybějícího bota.
+
+### Důležité soubory
+- `apps/web/app/dashboard/[guildId]/page.tsx`, `apps/web/components/dashboard/guild-overview.tsx`
+- `apps/web/components/dashboard/manual-draft-tool-card.tsx`, `guild-page-header.tsx`
+- `apps/web/messages/cs.json`, `apps/web/messages/en.json`, `DESIGN.md`
+
 ## Plovoucí navigace i na marketingu – 2026-12-23
 
 ### Změněno

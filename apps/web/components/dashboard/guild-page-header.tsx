@@ -12,7 +12,6 @@ interface GuildPageHeaderProps {
 function sectionImage(pathname: string, guildId: string): string | null {
   const path = pathname.replace(/\/+$/, "");
   const base = `/dashboard/${guildId}`;
-  if (path === base) return "/Gathos-domu.png";
   if (path === `${base}/ai`) return "/Gathos-ai-nastroje.png";
   if (path === `${base}/modules` || path.startsWith(`${base}/modules/`)) return "/Gathos-moduly.png";
   if (path === `${base}/server`) return "/Gathos-server.png";
@@ -22,8 +21,13 @@ function sectionImage(pathname: string, guildId: string): string | null {
 export function GuildPageHeader({ guildId, guildName }: GuildPageHeaderProps) {
   const pathname = usePathname();
   const aiT = useTranslations("ai.hub");
-  const isAiHub = pathname.replace(/\/+$/, "") === `/dashboard/${guildId}/ai`;
+  const path = pathname.replace(/\/+$/, "");
+  const isOverview = path === `/dashboard/${guildId}`;
+  const isAiHub = path === `/dashboard/${guildId}/ai`;
   const image = sectionImage(pathname, guildId);
+
+  // The guild overview carries its own hero card with the server name as h1.
+  if (isOverview) return null;
 
   return (
     <header className="mb-5 flex items-center gap-4 border-b border-wire pb-3">
