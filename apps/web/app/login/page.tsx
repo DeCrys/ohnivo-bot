@@ -2,8 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft, Layers, ShieldCheck, Sparkles } from "lucide-react";
+import { Layers, ShieldCheck, Sparkles } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { BackLink } from "@/components/ui/back-link";
 import { PixelButton } from "@/components/ui/pixel-button";
 import { getSession } from "@/lib/auth/session";
 
@@ -34,17 +35,7 @@ export default async function LoginPage({
       <div className="frame flex min-h-screen flex-col">
         <header className="pad flex h-16 shrink-0 items-center justify-between gap-6 border-b border-wire">
           <Logo />
-          <Link
-            href="/"
-            className="focus-ring group inline-flex min-h-[44px] items-center gap-2 rounded-control text-[13px] font-medium text-chalk-300 transition-colors hover:text-chalk motion-reduce:transition-none"
-          >
-            <ArrowLeft
-              className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-            <span className="link-rule py-1">{t("backHome")}</span>
-          </Link>
+          <BackLink href="/">{t("backHome")}</BackLink>
         </header>
 
         <main className="relative flex flex-1 items-center overflow-hidden py-10 sm:py-14">

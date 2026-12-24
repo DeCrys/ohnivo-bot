@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { isFullPageDashboardRoute } from "@/lib/dashboard-layout";
+import { isFullPageDashboardRoute, isWideDashboardRoute } from "@/lib/dashboard-layout";
 import { cn } from "@/lib/utils";
 import { ParticleRays } from "@/components/ui/particle-rays";
 
@@ -15,12 +15,14 @@ export function DashboardShell({
 }) {
   const pathname = usePathname();
   const fullPage = isFullPageDashboardRoute(pathname);
+  const wide = isWideDashboardRoute(pathname);
 
   return (
     <div
       className={cn(
         "app-surface relative isolate min-h-screen",
         fullPage && "dashboard-full-page",
+        wide && "dashboard-wide",
       )}
     >
       <div

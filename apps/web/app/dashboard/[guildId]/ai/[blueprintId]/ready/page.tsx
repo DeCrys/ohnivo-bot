@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { blueprintStats } from "@ohnivo/shared";
 import { requireUser } from "@/lib/auth/session";
 import { getCreditBalance } from "@/lib/credits";
@@ -10,6 +9,7 @@ import { getServiceClient } from "@/lib/supabase/service";
 import type { ApplyJobRow, BlueprintRow } from "@/lib/types";
 import { ReadyPanel } from "@/components/ai/ready-panel";
 import { ReadyGraphics } from "@/components/ai/ready-graphics";
+import { BackLink } from "@/components/ui/back-link";
 import { Badge, Card } from "@/components/ui/primitives";
 
 export const dynamic = "force-dynamic";
@@ -58,13 +58,10 @@ export default async function ReadyPage({
   ];
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5 pb-32 sm:pb-24">
-      <Link
-        href={`/dashboard/${params.guildId}/ai/${params.blueprintId}`}
-        className="inline-flex items-center gap-1.5 text-xs text-chalk-400 hover:text-chalk"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" /> {tc("back")}
-      </Link>
+    <div className="space-y-5 pb-32 sm:pb-24">
+      <BackLink href={`/dashboard/${params.guildId}/ai/${params.blueprintId}`}>
+        {tc("back")}
+      </BackLink>
       <div>
         <h2 className="text-[20px] font-medium tracking-display text-white">{t("title")}</h2>
         <p className="mt-1 text-sm leading-relaxed text-chalk-400">{t("subtitle")}</p>

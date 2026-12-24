@@ -1,5 +1,31 @@
 # Changelog
 
+## Výraznější navigace Zpět – 2026-12-24
+
+### Změněno
+- Přidána komponenta `BackLink` (`apps/web/components/ui/back-link.tsx`): sekundární tlačítko `.btn-wire` s levou šipkou, bílým textem, jemným podkladem a 44px klikací plochou; na hoveru se šipka posune a ztmavne okraj.
+- Všechny drobné textové odkazy „Zpět na …“ převedeny na `BackLink` — AI podstránky (`ai/new`, `ai/creative`, `ai/restyle`, editor blueprintu, `ready`), detail modulu, průběh stavby, setup nové stavby (**Servery**) i **Zpět na úvod** na loginu. Tlačítka zpět v `ApplyProgress` už sekundární tlačítka byla, ta zůstala.
+- Odstraněny nepoužité importy `ArrowLeft`/`Link` a doplněn `DESIGN.md`.
+
+### Důležité soubory
+- `apps/web/components/ui/back-link.tsx`
+- `apps/web/app/dashboard/[guildId]/ai/**`, `apps/web/app/dashboard/[guildId]/modules/[moduleKey]/page.tsx`, `apps/web/app/dashboard/[guildId]/apply/[jobId]/page.tsx`
+- `apps/web/app/dashboard/new/[guildId]/page.tsx`, `apps/web/app/login/page.tsx`
+
+## Odebrání guild sidebaru, plná šířka a čistší karty – 2026-12-24
+
+### Změněno
+- Guild sidebar (`apps/web/components/dashboard/guild-sidebar.tsx`) byl odebrán. Jeho sekce **Domů / AI nástroje / Moduly** se na guild-scoped routách (`/dashboard/[guildId]/*`) přesunuly do horní navigace vedle **Servery** a **Kredity** (sekce **Server** do navigace nešla). `GuildShell` už nemá `sidebar` slot a `app/dashboard/[guildId]/layout.tsx` nepředává data pro sidebar; aktivní odkaz pro Domů používá přesnou shodu, aby se nepletl s podružnými cestami.
+- Všechny guild-scoped routy nyní využívají celou šířku okna: `isWideDashboardRoute` / `.dashboard-wide .frame` ruší 1280px limit i bez sidebaru. Plnohodnotný režim pro nastavení modulů (`.dashboard-full-page`) zůstává.
+- Odebrány dekorativní ikonové dlaždice v kartách AI nástrojů (překryv na videu), v přehledu serveru, v `ManualDraftToolCard`, `ModuleCard`, `SetupChoice` a v setupu nové stavby; funkční ikony tlačítek a navigace zůstaly.
+- Podstránka `/dashboard/[guildId]/ai/[blueprintId]/ready` (**Server je připravený k vytvoření**) jede přes celou šířku bez `max-w-3xl`; spodní lišta se spuštěním stavby (`ReadyPanel`, `.dashboard-content-fixed-bar`) je zarovnaná na `.pad` a roztažená přes celou obrazovku, bez starého odsazení podle 220px sidebaru.
+- Překlad `dashboard.nav.backToServers` odstraněn z `cs.json` / `en.json`, aktualizován `DESIGN.md` a testy `lib/dashboard-layout.test.ts`.
+
+### Důležité soubory
+- `apps/web/lib/dashboard-layout.ts`, `apps/web/app/globals.css`, `apps/web/components/dashboard/dashboard-shell.tsx`, `guild-shell.tsx`, `dashboard-navbar.tsx`
+- `apps/web/app/dashboard/[guildId]/layout.tsx`, `apps/web/app/dashboard/[guildId]/ai/page.tsx`
+- `apps/web/components/modules/module-card.tsx`, `apps/web/components/dashboard/guild-overview.tsx`, `manual-draft-tool-card.tsx`, `setup-choice.tsx`
+
 ## Přehled serveru v novém rozvržení – 2026-12-24
 
 ### Změněno

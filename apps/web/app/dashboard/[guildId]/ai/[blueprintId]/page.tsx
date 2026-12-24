@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft } from "lucide-react";
 import { CREDIT_COSTS } from "@ohnivo/shared";
 import { requireUser } from "@/lib/auth/session";
 import { assertGuildAccess } from "@/lib/guild-access";
@@ -9,6 +8,7 @@ import { getCreditBalance } from "@/lib/credits";
 import { getServiceClient } from "@/lib/supabase/service";
 import type { ApplyJobRow, BlueprintRow } from "@/lib/types";
 import { BlueprintEditor } from "@/components/ai/blueprint-editor";
+import { BackLink } from "@/components/ui/back-link";
 import { Alert } from "@/components/ui/primitives";
 
 export const dynamic = "force-dynamic";
@@ -48,12 +48,7 @@ export default async function BlueprintPreviewPage({
 
   return (
     <div className="space-y-5">
-      <Link
-        href={`/dashboard/${params.guildId}/ai`}
-        className="mono-label focus-ring inline-flex min-h-[44px] items-center gap-2 rounded-control text-chalk-500 transition-colors hover:text-chalk motion-reduce:transition-none"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> {t("back")}
-      </Link>
+      <BackLink href={`/dashboard/${params.guildId}/ai`}>{t("back")}</BackLink>
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-wire pb-6">
         <div>
           <h2 className="display text-[clamp(1.35rem,2.2vw,1.75rem)] leading-[1.12] text-chalk">

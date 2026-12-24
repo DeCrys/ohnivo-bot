@@ -105,12 +105,19 @@ normal case. Sentence case everywhere in UI copy.
   when the tab is hidden, and a single static frame under
   `prefers-reduced-motion`.
 - `.frame` = a centered `max-w-[1280px]` column, no side borders; full-bleed on
-  phones.
+  phones. Non-guild dashboard roots (`/dashboard/servers`, `/dashboard/billing`,
+  `/dashboard/admin`, `/dashboard/new`) keep this centered frame.
+- Guild-scoped routes (`/dashboard/[guildId]` and everything below it) run
+  full width: the old guild sidebar is gone and `.dashboard-wide .frame`
+  (`isWideDashboardRoute` in `lib/dashboard-layout.ts`) lifts the 1280px cap.
+  The top navigation carries the guild sections **Domů / AI nástroje / Moduly**
+  alongside **Servery** and **Kredity**; the **Server** section is not in the
+  nav.
 - Content-heavy guild subpages (for example the module detail
-  `/dashboard/[guildId]/modules/[moduleKey]`) run in **full-page mode**: the
-  guild sidebar and guild header are dropped, the `.frame` cap is lifted for
-  both the topbar and the content (`.dashboard-full-page .frame`), and the page
-  uses the whole viewport with the shared `.pad` gutter. Register new routes in
+  `/dashboard/[guildId]/modules/[moduleKey]`) additionally run in **full-page
+  mode**: the guild header is dropped, the `.frame` cap is lifted for both the
+  topbar and the content (`.dashboard-full-page .frame`), and the page uses the
+  whole viewport with the shared `.pad` gutter. Register new routes in
   `apps/web/lib/dashboard-layout.ts` (`isFullPageDashboardRoute`); the
   `DashboardShell` and `GuildShell` wrappers handle the switch.
 - `.pad` is the shared horizontal gutter: `20px → 32px → 40px`.
@@ -146,6 +153,9 @@ Reuse before building. Never hand-roll a variant that already exists.
   are slightly inset (`--inner-bg`), 14px radius, 15px text.
 - `components/ui/page-header.tsx` — `PageHeader` with small label, statement,
   lead and right-aligned actions.
+- `components/ui/back-link.tsx` — `BackLink` for "Zpět…" navigation: compact
+  secondary `.btn-wire` button with a left arrow, white label, subtle fill and
+  44px hit area, so back navigation never reads as a faint text link.
 - `globals.css` utilities: `.surface`, `.surface-muted`, `.panel`, `.tag`,
   `.tag-accent`, `.tag-warn`, `.btn-wire`, `.btn-pixel`, `.index-row`,
   `.menu-panel`, `.menu-item`, `.ledger-head`, `.ledger-row`, `.server-card`,

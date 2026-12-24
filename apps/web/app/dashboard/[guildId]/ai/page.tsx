@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Blocks, Image as ImageIcon, Sparkles, Wand2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { requireUser } from "@/lib/auth/session";
 import { assertGuildAccess } from "@/lib/guild-access";
@@ -37,7 +37,6 @@ export default async function AiToolsPage({ params }: { params: { guildId: strin
   const tools = [
     {
       id: "create",
-      icon: Sparkles,
       image: "/ai-tools/video/posters/create.jpg",
       video: "/ai-tools/video/AI_creating_Discord_server_struc…_a17ec9cb.mp4",
       title: t("createTitle"),
@@ -47,7 +46,6 @@ export default async function AiToolsPage({ params }: { params: { guildId: strin
     },
     {
       id: "edit",
-      icon: Wand2,
       image: "/ai-tools/video/posters/edit.jpg",
       video: "/ai-tools/video/Editing_Discord_server_proposal_208790af.mp4",
       title: t("editTitle"),
@@ -57,7 +55,6 @@ export default async function AiToolsPage({ params }: { params: { guildId: strin
     },
     {
       id: "creative-studio",
-      icon: ImageIcon,
       image: "/ai-tools/video/posters/graphics.jpg",
       video: "/ai-tools/video/Digital_stylus_creating_server_a…_858b5de0.mp4",
       title: t("creativeTitle"),
@@ -67,7 +64,6 @@ export default async function AiToolsPage({ params }: { params: { guildId: strin
     },
     {
       id: "restyle-server",
-      icon: Sparkles,
       image: "/ai-tools/video/posters/restyle.jpg",
       video: "/Discord_server_reorganization_be…_85fcf518.mp4",
       title: t("restyleTitle"),
@@ -77,7 +73,6 @@ export default async function AiToolsPage({ params }: { params: { guildId: strin
     },
     {
       id: "module-workshop",
-      icon: Blocks,
       image: "/ai-tools/workshop.jpg",
       title: t("workshopTitle"),
       body: t("workshopBody"),
@@ -108,9 +103,6 @@ export default async function AiToolsPage({ params }: { params: { guildId: strin
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void-900/50 to-transparent"
                   aria-hidden="true"
                 />
-                <span className="pointer-events-none absolute left-4 top-4 grid h-10 w-10 place-items-center rounded-inner border border-white/[0.08] bg-void-900/75 backdrop-blur-sm">
-                  <tool.icon className="h-4 w-4 text-spark-300" aria-hidden="true" />
-                </span>
                 {tool.badge ? (
                   <Badge
                     variant="soon"

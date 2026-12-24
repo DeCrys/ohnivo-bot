@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ArrowRight, Blocks, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PixelButton } from "@/components/ui/pixel-button";
 import { Alert, Badge, Card } from "@/components/ui/primitives";
@@ -15,10 +15,7 @@ export function SetupChoice({ guildId }: { guildId: string }) {
     <div className="space-y-5">
       <div className="grid gap-4 md:grid-cols-2">
         <Card className="flex h-full flex-col">
-          <div className="flex items-start justify-between gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-inner bg-spark-500/10">
-              <Sparkles className="h-4 w-4 text-spark-300" aria-hidden="true" />
-            </span>
+          <div className="flex items-start justify-end gap-3">
             <Badge variant="success">{t("withPlan")}</Badge>
           </div>
           <h2 className="display mt-7 text-[20px] leading-snug text-white">{t("aiTitle")}</h2>
@@ -35,10 +32,7 @@ export function SetupChoice({ guildId }: { guildId: string }) {
         </Card>
 
         <Card className="flex h-full flex-col">
-          <div className="flex items-start justify-between gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-inner bg-white/[0.04]">
-              <Blocks className="h-4 w-4 text-chalk-300" aria-hidden="true" />
-            </span>
+          <div className="flex items-start justify-end gap-3">
             <Badge>{t("free")}</Badge>
           </div>
           <h2 className="display mt-7 text-[20px] leading-snug text-white">{t("manualTitle")}</h2>

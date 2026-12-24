@@ -200,8 +200,8 @@ export function ReadyPanel({ guildId, blueprintId, botPresent }: ReadyPanelProps
         </div>
       ) : null}
 
-      <div className="dashboard-content-fixed-bar fixed inset-x-0 bottom-3 z-40 !mt-0 px-4">
-        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 rounded-card border border-wire bg-void-900/95 px-6 py-4 shadow-panel backdrop-blur">
+      <div className="dashboard-content-fixed-bar fixed inset-x-0 bottom-3 z-40 !mt-0 pad">
+        <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-card border border-wire bg-void-900/95 px-6 py-4 shadow-panel backdrop-blur">
           <div className="text-sm">
             <p className="text-[12px] text-chalk-500">{t("price")}</p>
             <p className="mt-0.5 text-[18px] font-medium text-white">{t("freePrice")}</p>

@@ -1,6 +1,5 @@
 "use client";
 
-import { Blocks } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Badge, Spinner } from "@/components/ui/primitives";
@@ -20,10 +19,7 @@ export function ManualDraftToolCard({
 
   return (
     <div className="surface flex h-full flex-col p-5">
-      <div className="flex items-start justify-between gap-2">
-        <span className="grid h-9 w-9 place-items-center rounded-inner border border-wire bg-void-800">
-          <Blocks className="h-4 w-4 text-spark-300" aria-hidden="true" />
-        </span>
+      <div className="flex items-start justify-end gap-2">
         <Badge>{t("free")}</Badge>
       </div>
       <h3 className="mt-4 text-[15px] font-medium leading-snug text-white">{title}</h3>

@@ -1,13 +1,12 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft } from "lucide-react";
 import { requireUser } from "@/lib/auth/session";
 import { assertGuildAccess } from "@/lib/guild-access";
 import { getServiceClient } from "@/lib/supabase/service";
 import { mintUserJwt, getPublicSupabaseConfig } from "@/lib/supabase/user";
 import type { ApplyJobRow } from "@/lib/types";
 import { ApplyProgress } from "@/components/ai/apply-progress";
+import { BackLink } from "@/components/ui/back-link";
 
 export const dynamic = "force-dynamic";
 
@@ -36,12 +35,7 @@ export default async function ApplyJobPage({
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <Link
-        href={`/dashboard/${params.guildId}`}
-        className="inline-flex items-center gap-1.5 text-xs text-chalk-400 hover:text-chalk"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" /> {tc("back")}
-      </Link>
+      <BackLink href={`/dashboard/${params.guildId}`}>{tc("back")}</BackLink>
       <div>
         <h2 className="text-[20px] font-medium tracking-display text-white">{t("title")}</h2>
         <p className="mt-1 text-sm leading-relaxed text-chalk-400">{t("subtitle")}</p>

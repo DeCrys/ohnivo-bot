@@ -1,6 +1,4 @@
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { MODULE_DEFINITIONS, isModuleKey } from "@ohnivo/shared";
 import { requireUser } from "@/lib/auth/session";
@@ -10,6 +8,7 @@ import { fetchGuildRoles, type GuildRole } from "@/lib/discord-roles";
 import { loadGuildModule } from "@/lib/modules";
 import { ModerationSettingsForm } from "@/components/modules/moderation-settings-form";
 import { WelcomeSettingsForm } from "@/components/modules/welcome-settings-form";
+import { BackLink } from "@/components/ui/back-link";
 import { Alert } from "@/components/ui/primitives";
 
 export const dynamic = "force-dynamic";
@@ -54,13 +53,7 @@ export default async function ModuleDetailPage({
 
   return (
     <div className="space-y-5">
-      <Link
-        href={`/dashboard/${params.guildId}/modules`}
-        className="mono-label focus-ring inline-flex min-h-[44px] items-center gap-2 rounded-control text-chalk-500 transition-colors hover:text-chalk motion-reduce:transition-none"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-        {t("back")}
-      </Link>
+      <BackLink href={`/dashboard/${params.guildId}/modules`}>{t("back")}</BackLink>
 
       <div>
         <h2 className="display text-[clamp(1.2rem,2.2vw,1.6rem)] leading-tight text-chalk">

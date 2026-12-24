@@ -17,10 +17,12 @@ import {
   NavItems,
 } from "@/components/ui/resizable-navbar";
 import { cn } from "@/lib/utils";
+import { guildIdFromDashboardPath } from "@/lib/dashboard-layout";
 
 interface DashboardNavLink {
   href: string;
   label: string;
+  exact?: boolean;
 }
 
 interface NotificationItem {
@@ -42,11 +44,14 @@ interface DashboardNavbarProps {
   isAdmin: boolean;
 }
 
-function isLinkActive(pathname: string, href: string): boolean {
-  const currentPage = pathname === href;
+function isLinkActive(pathname: string, href: string, exact = false): boolean {
+  const current = pathname.replace(/\/+$/, "") || "/";
+  const target = href.replace(/\/+$/, "") || "/";
+  if (exact) return current === target;
+  const currentPage = current === target;
   const buildFlow =
-    href === "/dashboard/servers" && pathname.startsWith("/dashboard/new/");
-  return currentPage || pathname.startsWith(`${href}/`) || buildFlow;
+    target === "/dashboard/servers" && current.startsWith("/dashboard/new/");
+  return currentPage || current.startsWith(`${target}/`) || buildFlow;
 }
 
 export function DashboardNavbar({
@@ -62,10 +67,27 @@ export function DashboardNavbar({
   const t = useTranslations("dashboard.nav");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const navItems = links.map((link) => ({
+  const guildId = guildIdFromDashboardPath(pathname);
+  const guildLinks: DashboardNavLink[] = guildId
+    ? [
+        { href: `/dashboard/${guildId}`, label: t("home"), exact: true },
+        { href: `/dashboard/${guildId}/ai`, label: t("ai") },
+        { href: `/dashboard/${guildId}/modules`, label: t("modules") },
+      ]
+    : [];
+  const navLinks: DashboardNavLink[] =
+    guildLinks.length === 0
+      ? links
+      : [
+          ...links.filter((link) => link.href !== "/dashboard/billing"),
+          ...guildLinks,
+          ...links.filter((link) => link.href === "/dashboard/billing"),
+        ];
+
+  const navItems = navLinks.map((link) => ({
     name: link.label,
     link: link.href,
-    active: isLinkActive(pathname, link.href),
+    active: isLinkActive(pathname, link.href, link.exact),
   }));
 
   const userMenu = (
@@ -109,8 +131,8 @@ export function DashboardNavbar({
           onClose={() => setIsMobileMenuOpen(false)}
         >
           <nav aria-label={label} className="flex w-full flex-col gap-1">
-            {links.map((link) => {
-              const active = isLinkActive(pathname, link.href);
+            {navLinks.map((link) => {
+              const active = isLinkActive(pathname, link.href, link.exact);
               return (
                 <Link
                   key={link.href}

@@ -4,28 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import {
-  ArrowRight,
-  PartyPopper,
-  ShieldCheck,
-  SmilePlus,
-  Ticket,
-  TrendingUp,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { MODULE_DEFINITIONS, type ModuleKey } from "@ohnivo/shared";
 import { Badge, Card } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 import { moduleErrorKey } from "./module-errors";
 import { ModuleSwitch } from "./module-switch";
-
-const MODULE_ICONS: Record<ModuleKey, LucideIcon> = {
-  welcome: PartyPopper,
-  moderation: ShieldCheck,
-  tickets: Ticket,
-  reaction_roles: SmilePlus,
-  levels: TrendingUp,
-};
 
 interface ModuleCardProps {
   guildId: string;
@@ -41,7 +25,6 @@ export function ModuleCard({ guildId, moduleKey, enabled, config }: ModuleCardPr
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const available = MODULE_DEFINITIONS[moduleKey].available;
-  const Icon = MODULE_ICONS[moduleKey];
   const title = t(`items.${moduleKey}.title`);
 
   useEffect(() => {
@@ -80,10 +63,7 @@ export function ModuleCard({ guildId, moduleKey, enabled, config }: ModuleCardPr
 
   return (
     <Card className={cn("flex h-full flex-col p-5 sm:p-6", !available && "opacity-80")}>
-      <div className="flex items-start justify-between gap-3">
-        <span className="grid h-10 w-10 place-items-center rounded-inner border border-white/[0.08] bg-void-900/75">
-          <Icon className="h-4 w-4 text-spark-300" aria-hidden="true" />
-        </span>
+      <div className="flex items-start justify-end gap-3">
         {available ? (
           <Badge variant={currentEnabled ? "success" : "default"}>
             <span

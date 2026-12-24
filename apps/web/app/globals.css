@@ -400,8 +400,10 @@ body {
     @apply relative mx-auto w-full max-w-[1280px] bg-void;
   }
 
-  /* Content-heavy subpages use the whole viewport, topbar included. */
-  .dashboard-full-page .frame {
+  /* Full-width dashboard surfaces: guild routes (no sidebar) and full-page
+   * content-heavy subpages use the whole viewport. */
+  .dashboard-full-page .frame,
+  .dashboard-wide .frame {
     max-width: none;
   }
 
@@ -933,17 +935,6 @@ body {
 form:hover .composer-spot,
 form:focus-within .composer-spot {
   opacity: 1;
-}
-
-@media (min-width: 1024px) {
-  /* Match the guild content column after its 220px sidebar and 2rem gap. */
-  .dashboard-content-fixed-bar {
-    left: calc(50% + 110px + 1rem);
-    right: auto;
-    width: min(48rem, calc(100vw - 80px - 220px - 2rem));
-    transform: translateX(-50%);
-    padding-inline: 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

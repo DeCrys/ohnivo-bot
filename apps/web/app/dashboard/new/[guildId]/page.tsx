@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { requireUser } from "@/lib/auth/session";
 import { assertGuildAccess } from "@/lib/guild-access";
 import { AppError } from "@/lib/errors";
@@ -9,6 +8,7 @@ import { checkBotPresence, getBotInviteUrl } from "@/lib/discord";
 import { SetupChoice } from "@/components/dashboard/setup-choice";
 import { BotPresenceReturnRefresh } from "@/components/dashboard/bot-return-refresh";
 import { RoleHierarchyGuide } from "@/components/ai/role-hierarchy-guide";
+import { BackLink } from "@/components/ui/back-link";
 import { PageHeader } from "@/components/ui/page-header";
 import { Alert, Badge, Card } from "@/components/ui/primitives";
 import { PixelButton } from "@/components/ui/pixel-button";
@@ -37,13 +37,7 @@ export default async function SetupMethodPage({ params }: { params: { guildId: s
       />
       <div className="pad py-10 lg:py-12">
         <div className="mb-6 flex flex-wrap items-center gap-3">
-          <Link
-            href="/dashboard/servers"
-            className="focus-ring inline-flex min-h-[44px] items-center gap-1.5 rounded-control text-[13px] text-chalk-400 transition-colors hover:text-chalk motion-reduce:transition-none"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            {t("nav.servers")}
-          </Link>
+          <BackLink href="/dashboard/servers">{t("nav.servers")}</BackLink>
           <span className="text-[12px] text-chalk-500">{t("nav.server")}</span>
           <Badge>{access.guild.name}</Badge>
         </div>
@@ -54,9 +48,6 @@ export default async function SetupMethodPage({ params }: { params: { guildId: s
             <Card className="space-y-5">
               {botPresent === false ? (
                 <>
-                  <div className="grid h-10 w-10 place-items-center rounded-inner bg-spark-500/10">
-                    <Download className="h-4 w-4 text-spark-300" aria-hidden="true" />
-                  </div>
                   <div>
                     <h2 className="display text-[20px] leading-snug text-white">
                       {setupT("botRequiredTitle")}

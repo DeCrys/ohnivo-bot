@@ -1,14 +1,7 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { progressCounts, type ApplyJobStatus } from "@ohnivo/shared";
-import {
-  ArrowRight,
-  Blocks,
-  Plus,
-  RotateCcw,
-  Server,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, Plus, RotateCcw, Server } from "lucide-react";
 import type { ApplyJobRow, BlueprintRow, UserRow } from "@/lib/types";
 import { Alert, Badge } from "@/components/ui/primitives";
 import { PixelButton } from "@/components/ui/pixel-button";
@@ -237,10 +230,7 @@ export async function GuildOverview({
                   className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-spark-radial"
                   aria-hidden="true"
                 />
-                <div className="relative flex items-start justify-between gap-2">
-                  <span className="grid h-9 w-9 place-items-center rounded-inner border border-wire bg-void-800">
-                    <Sparkles className="h-4 w-4 text-spark-300" aria-hidden="true" />
-                  </span>
+                <div className="relative flex items-start justify-end gap-2">
                   <Badge variant="success">{tg("recommended")}</Badge>
                 </div>
                 <h3 className="relative mt-4 text-[15px] font-medium leading-snug text-white">
@@ -289,13 +279,6 @@ export async function GuildOverview({
                       href={`/dashboard/${guildId}/ai/${blueprint.id}`}
                       className="index-row focus-ring -mx-2 flex items-center gap-3 px-2 py-3"
                     >
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-inner border border-wire bg-void-800">
-                        {blueprint.source === "ai" ? (
-                          <Sparkles className="h-4 w-4 text-spark-300" aria-hidden="true" />
-                        ) : (
-                          <Blocks className="h-4 w-4 text-spark-300" aria-hidden="true" />
-                        )}
-                      </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[13px] font-medium text-chalk">
                           {blueprint.title}
@@ -407,16 +390,11 @@ export async function GuildOverview({
           </section>
 
           <section className="surface p-5 sm:p-6">
-            <div className="flex items-start gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-inner border border-wire bg-void-800">
-                <Blocks className="h-4 w-4 text-spark-300" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <h2 className="text-[15px] font-medium text-white">{tm("title")}</h2>
-                <p className="mt-1 text-[13px] leading-relaxed text-chalk-400">
-                  {modulesReady ? tg("activeModules", { count: activeModuleCount }) : tg("modulesSoon")}
-                </p>
-              </div>
+            <div className="min-w-0">
+              <h2 className="text-[15px] font-medium text-white">{tm("title")}</h2>
+              <p className="mt-1 text-[13px] leading-relaxed text-chalk-400">
+                {modulesReady ? tg("activeModules", { count: activeModuleCount }) : tg("modulesSoon")}
+              </p>
             </div>
             <Link
               href={`/dashboard/${guildId}/modules`}
